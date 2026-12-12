@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Knjigice Reader — muShenzhen Demo</title>
-<meta name="description" content="From multilingual kids' picture books to a calm e-ink reader — our 21-day family hardware journey in Shenzhen + live 3D CAD & reader simulator.">
+<meta name="description" content="From multilingual kids' picture books to a calm e-ink reader — our family hardware journey in Shenzhen with narrated demo video, 360° CAD models & live simulator.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Knjigice Reader — muShenzhen Demo">
-<meta property="og:description" content="21-day family hardware sprint in Shenzhen: 48s journey reel, toddler prototype tests, live rotatable 3D CAD & interactive e-ink simulator.">
+<meta property="og:description" content="Family hardware sprint in Shenzhen: knjigice.si books, iPad & e-reader tests, SEG Plaza, soldering with Yul, 360° CAD models & live e-ink simulator.">
 <meta property="og:image" content="https://poppyseeddev.github.io/knjigice-mushenzhen-demo/assets/img/reel-poster.jpg">
 <link rel="icon" href="assets/img/v3-front.png">
 <style>
@@ -71,15 +71,15 @@
 
   .slide {
     position: absolute; inset: 0;
-    padding: 42px 56px 58px;
+    padding: 42px 58px 58px;
     display: flex; flex-direction: column;
     opacity: 0; pointer-events: none;
-    transform: translateX(26px);
-    transition: opacity 0.34s cubic-bezier(0.22, 1, 0.36, 1), transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+    transform: translateX(24px);
+    transition: opacity 0.30s cubic-bezier(0.22, 1, 0.36, 1), transform 0.30s cubic-bezier(0.22, 1, 0.36, 1);
     background: var(--paper);
   }
   .slide.active { opacity: 1; pointer-events: auto; transform: translateX(0); z-index: 2; }
-  .slide.prev { transform: translateX(-26px); }
+  .slide.prev { transform: translateX(-24px); }
   .slide--dark { background: #1a1714; color: var(--paper); }
 
   .kicker {
@@ -92,117 +92,136 @@
   .slide--dark .kicker { color: #5cd0dc; }
 
   h1 { font-family: var(--serif); font-weight: 700; letter-spacing: -0.02em; line-height: 1.03; color: var(--ink); }
-  h2 { font-family: var(--serif); font-size: 34px; font-weight: 700; letter-spacing: -0.015em; line-height: 1.12; color: var(--ink); margin-top: 5px; }
+  h2 { font-family: var(--serif); font-size: 36px; font-weight: 700; letter-spacing: -0.015em; line-height: 1.12; color: var(--ink); margin-top: 6px; }
   .slide--dark h2 { color: var(--paper); }
 
-  .clip-tag {
-    position: absolute; top: 10px; left: 10px;
-    background: rgba(22, 20, 18, 0.80); color: #fff;
-    padding: 4px 10px; border-radius: 999px;
-    font-size: 10.5px; font-weight: 700; letter-spacing: 0.06em;
-    backdrop-filter: blur(4px); z-index: 3;
-  }
-  .clip-tag--red { background: rgba(196, 67, 59, 0.92); }
-  .clip-tag--teal { background: rgba(15, 126, 140, 0.92); }
-  .clip-meta { background: #fff; padding: 10px 13px; border-top: 1px solid var(--line); }
-  .clip-title { font-size: 13.5px; font-weight: 700; color: var(--ink); }
-  .clip-sub { font-size: 11.5px; color: var(--muted); margin-top: 2px; line-height: 1.35; }
-
-  /* ==================== SLIDE 1: WEBSITE + APP STORE -> HARDWARE ==================== */
-  .s1-grid {
-    flex: 1; display: grid;
-    grid-template-columns: 0.92fr 1.12fr;
-    gap: 36px; align-items: center;
-  }
-  .s1-title { font-size: 64px; margin: 12px 0 14px; }
-  .s1-title span { color: var(--teal); }
-  .s1-sub { font-size: 18.5px; line-height: 1.48; color: var(--muted); margin-bottom: 18px; }
-  .s1-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
   .pill {
     display: inline-flex; align-items: center; gap: 7px;
-    padding: 6px 12px; border-radius: 999px;
-    font-size: 12px; font-weight: 650;
+    padding: 6px 13px; border-radius: 999px;
+    font-size: 12.5px; font-weight: 650;
     background: var(--teal-soft); color: var(--teal-deep);
     border: 1px solid rgba(15, 126, 140, 0.22);
   }
   .pill--gold { background: var(--gold-soft); color: #8a5a08; border-color: rgba(217, 148, 38, 0.35); }
+
+  /* ==================== REUSABLE 1-VIDEO-PER-PAGE LAYOUTS ==================== */
+  /* Portrait video on left, editorial story cards on right */
+  .split-portrait {
+    flex: 1; min-height: 0;
+    display: grid;
+    grid-template-columns: 360px 1fr;
+    gap: 44px;
+    align-items: center;
+    margin-top: 14px;
+  }
+  .split-landscape {
+    flex: 1; min-height: 0;
+    display: grid;
+    grid-template-columns: 1.38fr 0.72fr;
+    gap: 34px;
+    align-items: center;
+    margin-top: 14px;
+  }
+
+  .hero-video-card {
+    height: 100%; max-height: 525px;
+    background: #141210;
+    border-radius: 22px; overflow: hidden;
+    border: 1.5px solid var(--line);
+    box-shadow: var(--shadow-lg);
+    position: relative;
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .hero-video-card--land {
+    height: 455px; width: 100%;
+  }
+  .hero-video-card video {
+    width: 100%; height: 100%;
+    object-fit: cover; display: block;
+  }
+  .clip-tag {
+    position: absolute; top: 14px; left: 14px;
+    background: rgba(22, 20, 18, 0.82); color: #fff;
+    padding: 5px 12px; border-radius: 999px;
+    font-size: 11px; font-weight: 700; letter-spacing: 0.07em;
+    backdrop-filter: blur(4px); z-index: 3;
+  }
+  .clip-tag--red { background: rgba(196, 67, 59, 0.92); }
+  .clip-tag--teal { background: rgba(15, 126, 140, 0.92); }
+  .clip-tag--gold { background: rgba(217, 148, 38, 0.94); color: #1b1815; }
+
+  .story-col {
+    display: flex; flex-direction: column; gap: 16px; justify-content: center;
+  }
+  .story-lead {
+    font-size: 20px; line-height: 1.5; color: var(--muted);
+  }
+  .story-lead strong { color: var(--ink); }
+
+  .info-card {
+    background: var(--card); border: 1.5px solid var(--line);
+    border-radius: 16px; padding: 16px 20px;
+    box-shadow: var(--shadow-sm);
+  }
+  .info-card h3 { font-size: 15.5px; font-weight: 750; color: var(--teal-deep); margin-bottom: 4px; }
+  .info-card p { font-size: 14.5px; line-height: 1.44; color: var(--muted); }
+
+  .pain-card {
+    background: var(--card); border: 1.5px solid var(--line);
+    border-radius: 15px; padding: 14px 18px;
+    display: grid; grid-template-columns: 76px 1fr; gap: 14px; align-items: center;
+    box-shadow: var(--shadow-sm);
+  }
+  .pain-time {
+    font-family: var(--mono); font-size: 13.5px; font-weight: 700;
+    padding: 6px 9px; border-radius: 8px; text-align: center;
+    background: var(--red-soft); color: var(--red);
+  }
+  .pain-time--gold { background: var(--gold-soft); color: #8a5a08; }
+  .pain-card h3 { font-size: 15px; color: var(--ink); margin-bottom: 2px; }
+  .pain-card p { font-size: 13.8px; line-height: 1.4; color: var(--muted); }
+
+  .callout-teal {
+    background: linear-gradient(135deg, #0f7e8c 0%, #1d646d 100%);
+    color: #fff; border-radius: 16px; padding: 16px 20px; box-shadow: var(--shadow-md);
+  }
+  .callout-teal h3 { font-family: var(--serif); font-size: 19px; margin-bottom: 4px; }
+  .callout-teal p { font-size: 14px; line-height: 1.44; color: #f4eee4; }
+  .callout-teal strong { color: #ffdf8e; }
+
+  /* ==================== SLIDE 1: HERO + KNJIGICE.SI/KNJIGE VIDEO ==================== */
+  .s1-grid {
+    flex: 1; display: grid;
+    grid-template-columns: 0.90fr 1.16fr;
+    gap: 38px; align-items: center;
+  }
+  .s1-title { font-size: 66px; margin: 12px 0 14px; }
+  .s1-title span { color: var(--teal); }
+  .s1-sub { font-size: 18.5px; line-height: 1.48; color: var(--muted); margin-bottom: 18px; }
+  .s1-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
   .s1-note {
     padding: 13px 16px; background: var(--linen);
     border: 1px solid var(--line); border-left: 4px solid var(--gold);
     border-radius: 12px; font-size: 13.5px; line-height: 1.44; color: var(--ink);
   }
-
   .web-showcase {
-    position: relative;
-    background: #fff;
-    border-radius: 20px;
-    border: 1.5px solid var(--line);
-    box-shadow: var(--shadow-lg);
-    overflow: hidden;
-    display: flex; flex-direction: column;
+    background: #fff; border-radius: 20px;
+    border: 1.5px solid var(--line); box-shadow: var(--shadow-lg);
+    overflow: hidden; display: flex; flex-direction: column;
   }
   .web-chrome {
     display: flex; align-items: center; justify-content: space-between;
-    padding: 9px 14px; background: var(--linen); border-bottom: 1px solid var(--line);
+    padding: 9px 15px; background: var(--linen); border-bottom: 1px solid var(--line);
   }
   .web-dots { display: flex; gap: 6px; }
   .web-dots span { width: 9px; height: 9px; border-radius: 50%; background: #d4c6b0; }
-  .web-url {
-    font-family: var(--mono); font-size: 12px; font-weight: 650; color: var(--teal-deep);
-    text-decoration: none;
-  }
+  .web-url { font-family: var(--mono); font-size: 12px; font-weight: 650; color: var(--teal-deep); text-decoration: none; }
   .web-url:hover { text-decoration: underline; }
-  .web-shot { width: 100%; height: 400px; object-fit: cover; object-position: top; display: block; }
-  .web-floating-v3 {
-    position: absolute; right: 14px; bottom: 14px;
-    width: 175px; background: rgba(255,255,255,0.96);
-    border: 1.5px solid var(--teal); border-radius: 16px;
-    padding: 8px 10px 7px; box-shadow: 0 12px 30px rgba(0,0,0,0.22);
-    text-align: center;
-  }
-  .web-floating-v3 img { width: 100%; height: 118px; object-fit: contain; display: block; }
-  .web-floating-v3 span { display: block; font-size: 10.5px; font-weight: 750; color: var(--teal-deep); margin-top: 3px; }
+  .web-shot { width: 100%; height: 420px; object-fit: cover; object-position: top; display: block; background: #fbf7f0; }
 
-  /* ==================== SLIDE 2: WHY IPAD & REGULAR E-READERS FAIL ==================== */
-  .s2-grid {
-    flex: 1; min-height: 0;
-    display: grid;
-    grid-template-columns: 0.78fr 0.74fr 1.05fr;
-    gap: 18px; margin-top: 15px; align-items: stretch;
-  }
-  .clip-card {
-    background: #1a1714;
-    border-radius: 18px; overflow: hidden;
-    border: 1.5px solid var(--line); box-shadow: var(--shadow-md);
-    display: flex; flex-direction: column; position: relative; cursor: pointer;
-  }
-  .clip-card video { width: 100%; flex: 1; min-height: 0; object-fit: cover; display: block; }
-
-  .s2-right { display: flex; flex-direction: column; justify-content: space-between; gap: 11px; }
-  .pain-card {
-    background: var(--card); border: 1.5px solid var(--line);
-    border-radius: 14px; padding: 13px 16px;
-    display: grid; grid-template-columns: 68px 1fr; gap: 12px; align-items: center;
-    box-shadow: var(--shadow-sm);
-  }
-  .pain-time {
-    font-family: var(--mono); font-size: 12.5px; font-weight: 700;
-    padding: 5px 8px; border-radius: 8px; text-align: center;
-    background: var(--red-soft); color: var(--red);
-  }
-  .pain-time--gold { background: var(--gold-soft); color: #8a5a08; }
-  .pain-card h3 { font-size: 14.5px; color: var(--ink); margin-bottom: 2px; }
-  .pain-card p { font-size: 13px; line-height: 1.38; color: var(--muted); }
-  .solution-banner {
-    background: linear-gradient(135deg, #0f7e8c 0%, #1d646d 100%);
-    color: #fff; border-radius: 15px; padding: 14px 17px; box-shadow: var(--shadow-md);
-  }
-  .solution-banner h3 { font-family: var(--serif); font-size: 17.5px; margin-bottom: 4px; }
-  .solution-banner p { font-size: 13px; line-height: 1.42; color: #f4eee4; }
-  .solution-banner strong { color: #ffdf8e; }
-
-  /* ==================== SLIDE 3: VIDEO REEL ==================== */
-  .s3-header { display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; margin-bottom: 12px; }
+  /* ==================== SLIDE 4: FULL NARRATED DEMO REEL ==================== */
+  .s-reel-header { display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; margin-bottom: 12px; }
   .video-theater {
     position: relative; flex: 1; min-height: 0;
     background: #0d0c0a; border-radius: 18px; overflow: hidden;
@@ -226,43 +245,34 @@
   .tl-date { font-size: 11px; font-weight: 700; color: #5cd0dc; letter-spacing: 0.08em; text-transform: uppercase; }
   .tl-txt { font-size: 12px; color: #ebe4d8; margin-top: 2px; }
 
-  /* ==================== SLIDE 4: BUILDING TOGETHER IN SHENZHEN ==================== */
-  .s4-grid {
+  /* ==================== SLIDE 9: THE 2 ESSENTIAL HARDWARE PHOTOS ==================== */
+  .two-photos-grid {
     flex: 1; min-height: 0;
-    display: grid;
-    grid-template-columns: 0.85fr 0.85fr 1.15fr;
-    gap: 16px; margin-top: 14px;
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 28px; margin-top: 16px;
   }
-  .s4-right { display: flex; flex-direction: column; gap: 14px; min-height: 0; }
-  .s4-mini {
-    flex: 1; min-height: 0;
-    background: #1a1714; border-radius: 16px; border: 1.5px solid var(--line);
-    overflow: hidden; box-shadow: var(--shadow-sm);
-    display: flex; flex-direction: column; position: relative; cursor: pointer;
+  .big-photo-card {
+    background: #fff; border-radius: 22px;
+    border: 1.5px solid var(--line); box-shadow: var(--shadow-md);
+    padding: 12px; display: flex; flex-direction: column; min-height: 0;
+    position: relative;
   }
-  .s4-mini video { width: 100%; flex: 1; min-height: 0; object-fit: cover; display: block; }
+  .big-photo-card img {
+    width: 100%; flex: 1; min-height: 0;
+    object-fit: cover; border-radius: 14px; display: block;
+  }
+  .photo-cap {
+    padding: 11px 6px 3px;
+    display: flex; justify-content: space-between; align-items: baseline; gap: 12px;
+    font-size: 13.5px; color: var(--muted);
+  }
+  .photo-cap b { color: var(--ink); font-size: 15px; }
 
-  /* ==================== SLIDE 5: TESTING THE FIRST PROTOTYPE WITH YUL ==================== */
-  .s5-test-grid {
-    flex: 1; min-height: 0;
-    display: grid;
-    grid-template-columns: 0.92fr 0.92fr 0.92fr 0.84fr;
-    gap: 15px; margin-top: 14px;
-  }
-  .s5-photos-col { display: flex; flex-direction: column; gap: 12px; min-height: 0; }
-  .photo-tile {
-    flex: 1; min-height: 0;
-    background: #fff; border-radius: 16px; border: 1.5px solid var(--line);
-    overflow: hidden; box-shadow: var(--shadow-sm);
-    display: flex; flex-direction: column; position: relative;
-  }
-  .photo-tile img { width: 100%; flex: 1; min-height: 0; object-fit: cover; display: block; }
-
-  /* ==================== SLIDE 6: INSIDE V3.2 (LIVE 3D CAD + PCB) ==================== */
-  .s6-cad-grid {
+  /* ==================== SLIDE 14: V3.2 360° ROTATING CAD + PCB ==================== */
+  .s-cad-grid {
     flex: 1; min-height: 0;
     display: grid; grid-template-columns: 1.32fr 0.78fr;
-    gap: 24px; margin-top: 12px; align-items: stretch;
+    gap: 26px; margin-top: 12px; align-items: stretch;
   }
   .v3-stage {
     background: #fff; border-radius: 22px;
@@ -281,11 +291,11 @@
     border-radius: 14px; background: #f6f1e7; overflow: hidden;
   }
   .v3-viewport.dark-bg { background: #7f839c; }
-  .v3-viewport iframe, .v3-viewport img {
+  .v3-viewport iframe, .v3-viewport img, .v3-viewport video {
     position: absolute; inset: 0; width: 100%; height: 100%; border: 0;
   }
-  .v3-viewport img {
-    inset: 10px; width: calc(100% - 20px); height: calc(100% - 20px);
+  .v3-viewport img, .v3-viewport video {
+    inset: 8px; width: calc(100% - 16px); height: calc(100% - 16px);
     object-fit: contain; display: none;
   }
   .v3-caption { font-size: 12.5px; color: var(--muted); margin-top: 9px; text-align: center; }
@@ -297,8 +307,8 @@
   .spec-card h3 { font-size: 14px; font-weight: 750; color: var(--teal-deep); margin-bottom: 3px; }
   .spec-card p { font-size: 13px; line-height: 1.4; color: var(--muted); }
 
-  /* ==================== SLIDE 7: LIVE SIMULATOR + ASK ==================== */
-  .s7-grid {
+  /* ==================== SLIDE 15: LIVE SIMULATOR + ASK ==================== */
+  .s-sim-grid {
     flex: 1; min-height: 0;
     display: grid; grid-template-columns: 1.28fr 0.78fr;
     gap: 26px; margin-top: 12px;
@@ -331,7 +341,6 @@
     width: 8px; height: 8px; border-radius: 50%; background: var(--teal);
   }
   .ask-list li b { color: var(--ink); }
-
   .contact-card {
     background: linear-gradient(135deg, #0f7e8c 0%, #1c5b63 100%);
     color: #fff; border-radius: 18px; padding: 18px 20px; box-shadow: var(--shadow-md);
@@ -350,13 +359,13 @@
   .footer-bar > * { pointer-events: auto; }
   .brand-mini { font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--subtle); }
   .deck.is-dark .brand-mini { color: rgba(251, 247, 240, 0.55); }
-  .nav-controls { display: flex; align-items: center; gap: 10px; }
-  .dots { display: flex; gap: 7px; align-items: center; margin: 0 6px; }
+  .nav-controls { display: flex; align-items: center; gap: 9px; }
+  .dots { display: flex; gap: 5px; align-items: center; margin: 0 4px; }
   .dot-btn {
-    width: 9px; height: 9px; border-radius: 999px; border: 0;
+    width: 7px; height: 7px; border-radius: 999px; border: 0;
     background: rgba(140, 127, 109, 0.35); cursor: pointer; transition: all 0.2s; padding: 0;
   }
-  .dot-btn.active { width: 24px; background: var(--teal); }
+  .dot-btn.active { width: 20px; background: var(--teal); }
   .deck.is-dark .dot-btn { background: rgba(255,255,255,0.28); }
   .deck.is-dark .dot-btn.active { background: #5cd0dc; }
 
@@ -395,103 +404,101 @@
 <div class="stage-wrap">
   <div class="deck" id="deck">
 
-    <!-- ==================== SLIDE 1: WEBSITE + APP STORE -> SHENZHEN ==================== -->
-    <section class="slide active" data-title="Knjigice: Web & App to Hardware" data-time="0:00 – 0:25" data-notes="Hi everyone! I'm Aurora. We already have Knjigice — a library of illustrated, narrated children's books in multiple languages on the web and app stores. Parents love the stories, but many are hesitant to let toddlers read from a glowing phone or iPad — especially at night. So we started designing a custom PCB at home, brought our whole family to Shenzhen, and built a dedicated e-ink reader. V3 is on its way right now — let me show you our journey!">
+    <!-- ==================== SLIDE 1: LIVE KNJIGICE.SI/KNJIGE LIBRARY ==================== -->
+    <section class="slide active" data-title="Knjigice Books Live" data-notes="Hi everyone! I'm Aurora. We already built Knjigice — a library of 251 illustrated, narrated kids' picture books in multiple languages on the web and app stores. Parents love the stories, but many are hesitant to let toddlers read from a glowing phone or iPad — especially at night. So our whole family came to Shenzhen to build a dedicated e-ink reader.">
       <div class="s1-grid">
         <div>
-          <div class="kicker"><span class="dot"></span> muShenzhen · Dec 2026 · Family Hardware Sprint</div>
+          <div class="kicker"><span class="dot"></span> muShenzhen · Family Hardware Sprint</div>
           <h1 class="s1-title">Knjigice<br><span>Reader</span></h1>
           <p class="s1-sub">
-            We built a multilingual picture-book library for kids on the web &amp; app stores — then brought our whole family to Shenzhen to build the calm e-ink hardware it deserves.
+            251 multilingual kids’ picture books live on the web &amp; app stores — now becoming a calm e-ink reader built by our family in Shenzhen.
           </p>
           <div class="s1-pills">
-            <span class="pill">251 Illustrated Books</span>
             <span class="pill">SL · EN · DE · SK + 16 AI Langs</span>
             <span class="pill pill--gold">Zero Touchscreen</span>
           </div>
           <div class="s1-note">
-            <strong>V3 prototype in transit:</strong> Today I’ll share our real family build journey, our working dev prototype tested by Yul, our rotatable 3D CAD, and a live reader simulator.
+            <strong>V3 prototype in transit:</strong> Today I’ll share our build journey, real prototype tests with Yul, rotating 3D CAD models, and a live simulator.
           </div>
         </div>
 
         <div class="web-showcase">
           <div class="web-chrome">
             <div class="web-dots"><span></span><span></span><span></span></div>
-            <a class="web-url" href="https://knjigice.vercel.app/en/" target="_blank" rel="noopener">knjigice.vercel.app/en/ ↗</a>
+            <a class="web-url" href="https://www.knjigice.si/knjige" target="_blank" rel="noopener">knjigice.si/knjige ↗</a>
           </div>
-          <img class="web-shot" src="assets/img/website-knjigice-en.png" alt="Knjigice website showing illustrated kids books">
-          <div class="web-floating-v3">
-            <img src="assets/img/v3-front.png" alt="Knjigice Reader V3">
-            <span>V3 E-Ink Hardware →</span>
-          </div>
+          <video class="web-shot" src="assets/video/clip-website-books.mp4" muted loop playsinline webkit-playsinline x5-playsinline></video>
         </div>
       </div>
     </section>
 
-    <!-- ==================== SLIDE 2: WHY IPAD & REGULAR E-READERS FAIL ==================== -->
-    <section class="slide" data-title="Why Tablets & E-Readers Fail Kids" data-time="0:25 – 1:00" data-notes="We literally bought an iPad just to read Knjigice to my son Yul. Watch the left clip: at 3:50 he hits the middle home button and exits the book. At 4:10 I try to tap back into the app and I can't because he's still holding the button! And parents kept telling us they'd never hand an iPad or phone at night. So we tried a regular e-reader too (middle clip) — still not built for toddlers! That's why we designed our own.">
+    <!-- ==================== SLIDE 2: THE IPAD PROBLEM (3:50 -> 4:10) ==================== -->
+    <section class="slide" data-title="Dedicated iPad Still Fails" data-notes="We literally bought an iPad just to read Knjigice to our son Yul. Watch what happens: at 3:50 he presses the middle home button and exits the book completely. Then at 4:10 I try to tap back into the app — and I can't because his finger is still holding the button! Plus parents told us they'd never give kids an iPad or phone at bedtime.">
       <div class="kicker"><span class="dot"></span> Real Footage · The Problem</div>
-      <h2>Neither an iPad nor a regular e-reader works for toddlers</h2>
+      <h2>We bought an iPad just for books. It still didn’t work.</h2>
 
-      <div class="s2-grid">
-        <div class="clip-card" data-toggle-video>
+      <div class="split-portrait">
+        <div class="hero-video-card" data-toggle-video>
           <span class="clip-tag clip-tag--red">IPAD · 3:50 → 4:10</span>
-          <video src="assets/video/clip-ipad-problem.mp4" autoplay muted loop playsinline webkit-playsinline x5-playsinline></video>
-          <div class="clip-meta">
-            <div class="clip-title">Dedicated iPad — Still Fails</div>
-            <div class="clip-sub">Yul hits home button → exits book → holds key so we can’t reopen</div>
-          </div>
+          <video src="assets/video/clip-ipad-problem.mp4" muted loop playsinline webkit-playsinline x5-playsinline></video>
         </div>
-
-        <div class="clip-card" data-toggle-video>
-          <span class="clip-tag">ADULT E-READER TEST</span>
-          <video src="assets/video/clip-ereader-test.mp4" autoplay muted loop playsinline webkit-playsinline x5-playsinline></video>
-          <div class="clip-meta">
-            <div class="clip-title">Regular E-Reader — Not for Kids</div>
-            <div class="clip-sub">Fragile touchscreen &amp; complex menus aren’t built for little hands</div>
-          </div>
-        </div>
-
-        <div class="s2-right">
+        <div class="story-col">
           <div class="pain-card">
             <div class="pain-time">3:50</div>
             <div>
               <h3>One touch exits the story</h3>
-              <p>Even on an iPad bought <em>only</em> for reading, Yul presses the home button and pops straight out.</p>
+              <p>Even on an iPad bought <em>only</em> for reading, Yul hits the home button and pops straight out of the book.</p>
             </div>
           </div>
           <div class="pain-card">
             <div class="pain-time">4:10</div>
             <div>
-              <h3>Locked out of the book</h3>
-              <p>Trying to tap back into Knjigice fails because his tiny finger is still holding down the button.</p>
+              <h3>Locked out of the app</h3>
+              <p>I try to tap Knjigice to resume reading — blocked because his little finger is still holding the button down.</p>
             </div>
           </div>
           <div class="pain-card">
             <div class="pain-time pain-time--gold">NIGHT</div>
             <div>
               <h3>No glowing screens at bedtime</h3>
-              <p>Parents told us again and again they won’t hand kids a phone or iPad to read at night.</p>
+              <p>Parents kept telling us: <em>“We love the books, but we’d never hand our kid an iPad or phone at night.”</em></p>
             </div>
-          </div>
-          <div class="solution-banner">
-            <h3>So our whole family came to Shenzhen</h3>
-            <p>Started the PCB at home, then came here together to build a <strong>non-touch, glare-free e-ink reader</strong> with <strong>3 tactile buttons &amp; NFC cards</strong>.</p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ==================== SLIDE 3: 50s JOURNEY VIDEO REEL ==================== -->
-    <section class="slide slide--dark" data-dark="true" data-title="Our Family Journey Reel" data-time="1:00 – 1:55" data-notes="Here's the 50-second highlight reel of our whole journey — from that bedtime iPad moment and designing the PCB at home, to SEG Plaza with Yul, soldering together, our first e-ink stories, 3D printing, Yul testing the real prototype today, and V3 on its way. Press Space to play!">
-      <div class="s3-header">
+    <!-- ==================== SLIDE 3: ADULT E-READER TEST ==================== -->
+    <section class="slide" data-title="Regular E-Readers Aren't for Kids" data-notes="So we also tested handing Yul a regular e-reader — still not made for kids! Fragile touchscreens, confusing menus, and no intuitive physical story cards. That's when we started designing our own PCB at home and brought the whole family to Shenzhen.">
+      <div class="kicker"><span class="dot"></span> Real Footage · Why Build Custom Hardware</div>
+      <h2>Regular e-readers aren’t built for toddlers either</h2>
+
+      <div class="split-portrait">
+        <div class="hero-video-card" data-toggle-video>
+          <span class="clip-tag">ADULT E-READER TEST</span>
+          <video src="assets/video/clip-ereader-test.mp4" muted loop playsinline webkit-playsinline x5-playsinline></video>
+        </div>
+        <div class="story-col">
+          <p class="story-lead">
+            Existing e-readers are designed for adults — <strong>fragile touchscreens</strong>, dense menus, and zero physical story cards.
+          </p>
+          <div class="callout-teal">
+            <h3>So we designed our own — and came to Shenzhen</h3>
+            <p>Started the PCB schematic at home, then brought our whole family to Shenzhen to build a <strong>non-touch, kid-proof e-ink picture-book reader</strong> with <strong>3 tactile buttons &amp; NFC story cards</strong>.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 4: FULL HIGHLIGHT DEMO VIDEO (TALK OVER LIVE) ==================== -->
+    <section class="slide slide--dark" data-dark="true" data-title="Full Highlight Journey Video" data-notes="Here is our 48-second highlight reel (muted so you can talk right over it live!) walking through knjigice.si, the iPad 3:50/4:10 moment, SEG Plaza, soldering with Yul, prototype testing, and our 360° rotating V3.2 CAD models. Press Space to play!">
+      <div class="s-reel-header">
         <div>
-          <div class="kicker"><span class="dot"></span> Nov 24 – Dec 12 · Edited Highlight Reel (50s)</div>
-          <h2>From bedtime iPad battles to custom hardware in Shenzhen</h2>
+          <div class="kicker"><span class="dot"></span> Full Highlight Reel · 48s (Talk-Over Ready)</div>
+          <h2>The full Shenzhen journey — from bedtime iPad to V3 hardware</h2>
         </div>
         <div class="video-controls-bar">
-          <button class="btn-teal" id="playReelBtn" type="button">▶ Play Reel (Space)</button>
-          <button class="btn-ghost" id="muteReelBtn" type="button">Sound: On</button>
+          <button class="btn-teal" id="playReelBtn" type="button">▶ Play Video (Space)</button>
         </div>
       </div>
 
@@ -502,159 +509,265 @@
       </div>
 
       <div class="timeline">
-        <div class="tl-step"><div class="tl-date">At Home</div><div class="tl-txt">iPad struggle &amp; first KiCad PCB</div></div>
-        <div class="tl-step"><div class="tl-date">SEG Plaza</div><div class="tl-txt">Whole family sourcing components</div></div>
-        <div class="tl-step"><div class="tl-date">Dec 5–7</div><div class="tl-txt">Soldering with Yul &amp; first e-ink</div></div>
-        <div class="tl-step"><div class="tl-date">Dec 9–11</div><div class="tl-txt">3D printing &amp; working at muShenzhen</div></div>
-        <div class="tl-step"><div class="tl-date">Dec 12</div><div class="tl-txt">Yul tests v0 &amp; V3 ordered</div></div>
+        <div class="tl-step"><div class="tl-date">knjigice.si</div><div class="tl-txt">251 books &amp; the iPad problem</div></div>
+        <div class="tl-step"><div class="tl-date">SEG Plaza</div><div class="tl-txt">Family component hunt</div></div>
+        <div class="tl-step"><div class="tl-date">Bench &amp; Print</div><div class="tl-txt">Soldering with Yul &amp; 3D shells</div></div>
+        <div class="tl-step"><div class="tl-date">Yul Tests v0</div><div class="tl-txt">Buttons &amp; NFC story cards</div></div>
+        <div class="tl-step"><div class="tl-date">V3.2 360° CAD</div><div class="tl-txt">2-layer PCB ordered &amp; in transit</div></div>
       </div>
     </section>
 
-    <!-- ==================== SLIDE 4: BUILDING TOGETHER IN SHENZHEN ==================== -->
-    <section class="slide" data-title="Building Together in Shenzhen" data-time="1:55 – 2:25" data-notes="Here's how we built it in 3 weeks as a family: cruising SEG Plaza in Huaqiangbei hunting for components with Yul, soldering and wiring up our first e-ink boards together, routing the custom 2-layer PCB right here at muShenzhen, and 3D-printing enclosure iterations the same afternoon.">
-      <div class="kicker"><span class="dot"></span> Family Hardware Sprint · Huaqiangbei &amp; muShenzhen</div>
-      <h2>Sourcing, soldering, routing &amp; 3D printing — together</h2>
+    <!-- ==================== SLIDE 5: SEG PLAZA ==================== -->
+    <section class="slide" data-title="Hunting Parts in SEG Plaza" data-notes="Day one in Shenzhen: cruising through SEG Plaza with Yul in the stroller hunting for e-ink panels, batteries, NFC modules, and tactile switches.">
+      <div class="kicker"><span class="dot"></span> Shenzhen Hardware Sprint · Huaqiangbei</div>
+      <h2>Hunting components in SEG Plaza — stroller in tow</h2>
 
-      <div class="s4-grid">
-        <div class="clip-card" data-toggle-video>
-          <span class="clip-tag">SEG PLAZA</span>
-          <video src="assets/video/clip-seg-plaza.mp4" autoplay muted loop playsinline webkit-playsinline x5-playsinline></video>
-          <div class="clip-meta">
-            <div class="clip-title">Hunting Parts in SEG Plaza</div>
-            <div class="clip-sub">Cruising Huaqiangbei together for displays, batteries &amp; NFC</div>
-          </div>
+      <div class="split-portrait">
+        <div class="hero-video-card" data-toggle-video>
+          <span class="clip-tag clip-tag--gold">SEG PLAZA · DEC 5</span>
+          <video src="assets/video/clip-seg-plaza.mp4" muted loop playsinline webkit-playsinline x5-playsinline></video>
         </div>
-
-        <div class="clip-card" data-toggle-video>
-          <span class="clip-tag">SOLDERING WITH YUL</span>
-          <video src="assets/video/clip-solder-together.mp4" autoplay muted loop playsinline webkit-playsinline x5-playsinline></video>
-          <div class="clip-meta">
-            <div class="clip-title">Soldering &amp; Prototyping Together</div>
-            <div class="clip-sub">Bringing up the 4.7&quot; e-ink dev kit on the bench with Yul</div>
-          </div>
-        </div>
-
-        <div class="s4-right">
-          <div class="s4-mini" data-toggle-video>
-            <span class="clip-tag clip-tag--teal">WORKING AT MUSHENZHEN</span>
-            <video src="assets/video/clip-mushenzhen.mp4" autoplay muted loop playsinline webkit-playsinline x5-playsinline></video>
-            <div class="clip-meta">
-              <div class="clip-title">PCB Design Right Here at muShenzhen</div>
-              <div class="clip-sub">KiCad layout, firmware bring-up &amp; late-night iterations</div>
-            </div>
-          </div>
-          <div class="s4-mini" data-toggle-video>
-            <span class="clip-tag">3D PRINTING · BAMBU FDM</span>
-            <video src="assets/video/clip-3dprint.mp4" autoplay muted loop playsinline webkit-playsinline x5-playsinline></video>
-            <div class="clip-meta">
-              <div class="clip-title">Same-Day 3D-Printed Enclosures</div>
-              <div class="clip-sub">Testing grip, button travel &amp; NFC card slot geometry in hours</div>
-            </div>
+        <div class="story-col">
+          <p class="story-lead">
+            Walking booth to booth in <strong>SEG Plaza</strong> with Yul let us test real e-ink panels, batteries, speakers, and switches in a single afternoon.
+          </p>
+          <div class="info-card">
+            <h3>What we sourced on foot</h3>
+            <p>4.7&quot; grayscale e-ink dev panels, LiPo cells, 13.56 MHz NFC readers, crisp 5 mm tactile buttons, and compact speakers.</p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ==================== SLIDE 5: TESTING THE FIRST PROTOTYPE WITH YUL ==================== -->
-    <section class="slide" data-title="Testing v0 Prototype with Yul" data-time="2:25 – 2:55" data-notes="And here is our first working prototype — tested live with Yul! On the left, Yul holding the clear resin prototype on my lap. In the middle: he LOVES the physical buttons — zero accidental exits! Next to that, sliding an NFC story card straight into the top slot. And on the right, our first e-ink dinosaur demo and the working clear-case bookshelf.">
-      <div class="kicker"><span class="dot"></span> Working First Prototype · Chief Product Tester</div>
-      <h2>Testing our first prototype with Yul — he loves the buttons!</h2>
+    <!-- ==================== SLIDE 6: SOLDERING TOGETHER ==================== -->
+    <section class="slide" data-title="Soldering Together with Yul" data-notes="Back at the bench, soldering and wiring up our very first hardware prototype together with Yul watching every step.">
+      <div class="kicker"><span class="dot"></span> Family Hardware Sprint · Bench Bring-Up</div>
+      <h2>Soldering together at the bench</h2>
 
-      <div class="s5-test-grid">
-        <div class="clip-card" data-toggle-video>
-          <span class="clip-tag">TESTING WITH YUL</span>
-          <video src="assets/video/clip-yul-lap2.mp4" autoplay muted loop playsinline webkit-playsinline x5-playsinline></video>
-          <div class="clip-meta">
-            <div class="clip-title">First Prototype in Hand</div>
-            <div class="clip-sub">Testing ergonomics &amp; size together on my lap</div>
-          </div>
+      <div class="split-portrait">
+        <div class="hero-video-card" data-toggle-video>
+          <span class="clip-tag">SOLDERING TOGETHER</span>
+          <video src="assets/video/clip-solder-together.mp4" muted loop playsinline webkit-playsinline x5-playsinline></video>
         </div>
-
-        <div class="clip-card" data-toggle-video>
-          <span class="clip-tag clip-tag--teal">HE LOVES THE BUTTONS</span>
-          <video src="assets/video/clip-toddler-eink.mp4" autoplay muted loop playsinline webkit-playsinline x5-playsinline></video>
-          <div class="clip-meta">
-            <div class="clip-title">Tactile &lt; ○ &gt; on Real E-Ink</div>
-            <div class="clip-sub">No touchscreen, no home button — instant toddler intuition</div>
-          </div>
-        </div>
-
-        <div class="clip-card" data-toggle-video>
-          <span class="clip-tag">NFC STORY CARD</span>
-          <video src="assets/video/clip-nfc-card.mp4" autoplay muted loop playsinline webkit-playsinline x5-playsinline></video>
-          <div class="clip-meta">
-            <div class="clip-title">Physical Card Slot Works</div>
-            <div class="clip-sub">Yul slides the NFC card right into the 3D-printed case</div>
-          </div>
-        </div>
-
-        <div class="s5-photos-col">
-          <div class="photo-tile">
-            <span class="clip-tag">FIRST E-INK DEMO</span>
-            <img src="assets/img/eink-stego.jpg" alt="First Knjigice dinosaur demo on bare 4.7-inch e-ink">
-            <div class="clip-meta">
-              <div class="clip-title">First Bare E-Ink Demo</div>
-            </div>
-          </div>
-          <div class="photo-tile">
-            <span class="clip-tag">FIRST PROTOTYPE</span>
-            <img src="assets/img/proto-clear-shelf.jpg" alt="Clear SLA v0 prototype showing 3-book Knjigice shelf">
-            <div class="clip-meta">
-              <div class="clip-title">Clear SLA v0 Bookshelf</div>
-            </div>
+        <div class="story-col">
+          <p class="story-lead">
+            Hand-wiring our first button board, audio amp, and NFC module onto the 4.7&quot; e-ink dev kit — with <strong>Yul right beside me</strong>.
+          </p>
+          <div class="info-card">
+            <h3>Fast bench validation</h3>
+            <p>Proved out physical button feel, card detection, and 16-level grayscale illustration rendering before finalizing the custom PCB.</p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ==================== SLIDE 6: INSIDE V3.2 (LIVE 3D ROTATABLE CAD + PCB) ==================== -->
-    <section class="slide" data-title="Inside V3.2 — Live 3D CAD" data-time="2:55 – 3:25" data-notes="And here is the V3.2 prototype currently on its way! This is our live 3D CAD model — you can drag to spin it 360 degrees, jump to Back & Logo, USB Shutter, or Volume Wheel, or drag the Explode slider to pull the whole stack apart! You can also click the 3D PCB and 2-Layer PCB tabs to inspect our break-apart ESP32-S3 board with soldered 8 GB SD NAND.">
+    <!-- ==================== SLIDE 7: DEVELOPING WITH YUL ==================== -->
+    <section class="slide" data-title="Developing Together with Yul" data-notes="Developing and assembling hardware together with Yul — instant ergonomics feedback from our target user every single day.">
+      <div class="kicker"><span class="dot"></span> Family Hardware Sprint · Hands-On Assembly</div>
+      <h2>Developing hardware together with Yul</h2>
+
+      <div class="split-portrait">
+        <div class="hero-video-card" data-toggle-video>
+          <span class="clip-tag">BUILDING WITH YUL</span>
+          <video src="assets/video/clip-dev-yul.mp4" muted loop playsinline webkit-playsinline x5-playsinline></video>
+        </div>
+        <div class="story-col">
+          <p class="story-lead">
+            Having our <strong>two-year-old Chief Product Tester</strong> right at the table meant every button, cable, and corner radius got real feedback immediately.
+          </p>
+          <div class="info-card">
+            <h3>What changed from watching Yul</h3>
+            <p>Moved to a soldered 8 GB SD NAND chip (no loose microSD!), added a sliding USB-C shutter, and stepped the front buttons flush into the bezel.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 8: WORKING AT MUSHENZHEN ==================== -->
+    <section class="slide" data-title="Working at muShenzhen" data-notes="Routing our custom 2-layer break-apart PCB and iterating on firmware right here at muShenzhen!">
+      <div class="kicker"><span class="dot"></span> Made Right Here · muShenzhen</div>
+      <h2>PCB routing &amp; firmware right here at muShenzhen</h2>
+
+      <div class="split-landscape">
+        <div class="hero-video-card hero-video-card--land" data-toggle-video>
+          <span class="clip-tag clip-tag--teal">WORKING AT MUSHENZHEN</span>
+          <video src="assets/video/clip-mushenzhen.mp4" muted loop playsinline webkit-playsinline x5-playsinline></video>
+        </div>
+        <div class="story-col">
+          <p class="story-lead">
+            Going from a rough schematic started at home to a <strong>fab-ready 2-layer break-apart PCB</strong> with community help right here.
+          </p>
+          <div class="info-card">
+            <h3>JLCPCB Ready</h3>
+            <p>Single-sided SMT assembly with a snap-off key &amp; USB-C daughterboard — ordered and on its way.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 9: THE 2 ESSENTIAL PHOTOS (FIRST E-INK & FIRST PROTOTYPE) ==================== -->
+    <section class="slide" data-title="First E-Ink Demo & v0 Prototype" data-notes="Our two milestone moments on real hardware: on the left, our very first Knjigice dinosaur story rendered on a bare 4.7-inch e-ink panel; on the right, our first working clear SLA prototype running the Knjigice bookshelf.">
+      <div class="kicker"><span class="dot"></span> Real Hardware Milestones · Dec 7 – Dec 9</div>
+      <h2>First e-ink demo &amp; first working prototype</h2>
+
+      <div class="two-photos-grid">
+        <div class="big-photo-card">
+          <span class="clip-tag">FIRST DEMO · DEC 7</span>
+          <img src="assets/img/eink-stego.jpg" alt="First Knjigice dinosaur demo on bare 4.7-inch e-ink panel">
+          <div class="photo-cap">
+            <b>First Bare 4.7&quot; E-Ink Demo</b>
+            <span>16-level grayscale dithered Knjigice art</span>
+          </div>
+        </div>
+
+        <div class="big-photo-card">
+          <span class="clip-tag clip-tag--teal">FIRST PROTOTYPE · DEC 9</span>
+          <img src="assets/img/proto-clear-shelf.jpg" alt="First working clear SLA prototype showing Knjigice bookshelf">
+          <div class="photo-cap">
+            <b>First Clear SLA Prototype</b>
+            <span>Working bookshelf + NFC cards + physical keys</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 10: 3D PRINTING ==================== -->
+    <section class="slide" data-title="Same-Day 3D Printing" data-notes="Rapid mechanical iterations — printing multiple enclosure shells on a Bambu FDM printer the same afternoon to dial in grip, wall thickness, and NFC card slot clearance.">
+      <div class="kicker"><span class="dot"></span> Rapid Prototyping · Enclosure Iterations</div>
+      <h2>Same-day 3D-printed enclosure iterations</h2>
+
+      <div class="split-landscape">
+        <div class="hero-video-card hero-video-card--land" data-toggle-video>
+          <span class="clip-tag">3D PRINTING · BAMBU FDM</span>
+          <video src="assets/video/clip-3dprint.mp4" muted loop playsinline webkit-playsinline x5-playsinline></video>
+        </div>
+        <div class="story-col">
+          <p class="story-lead">
+            Going from CAD tweak to a physical shell in Yul’s hands in <strong>just a few hours</strong>.
+          </p>
+          <div class="info-card">
+            <h3>What we tuned physically</h3>
+            <p>Button travel &amp; click feel, rounded kid-safe pebble edges, card-slot lead-in chamfer, and bumper fit.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 11: TESTING FIRST PROTOTYPE WITH YUL ==================== -->
+    <section class="slide" data-title="Testing First Prototype with Yul" data-notes="Testing the first working prototype together with Yul on my lap — checking how naturally a two-year-old holds it and navigates without a touchscreen.">
+      <div class="kicker"><span class="dot"></span> Real User Test · Dec 12</div>
+      <h2>Testing our first prototype with Yul</h2>
+
+      <div class="split-portrait">
+        <div class="hero-video-card" data-toggle-video>
+          <span class="clip-tag clip-tag--teal">FIRST PROTOTYPE TEST</span>
+          <video src="assets/video/clip-yul-lap2.mp4" muted loop playsinline webkit-playsinline x5-playsinline></video>
+        </div>
+        <div class="story-col">
+          <p class="story-lead">
+            The real test isn’t on a bench — it’s handing it to <strong>a two-year-old</strong> and seeing what happens when nobody explains the UI.
+          </p>
+          <div class="callout-teal">
+            <h3>Zero screen-battle, instant focus</h3>
+            <p>Calm paper-like contrast, compact toddler-friendly size, and physical controls that never kick him out of the story.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 12: HE LOVES THE BUTTONS ==================== -->
+    <section class="slide" data-title="He Loves the Buttons!" data-notes="Look closely at his hands — he genuinely loves clicking the three physical buttons below the e-ink screen! Zero touchscreen confusion, zero accidental home-button exits.">
+      <div class="kicker"><span class="dot"></span> Real User Test · Tactile Controls</div>
+      <h2>He loves the physical buttons!</h2>
+
+      <div class="split-portrait">
+        <div class="hero-video-card" data-toggle-video>
+          <span class="clip-tag clip-tag--teal">TACTILE &lt; ○ &gt; BUTTONS</span>
+          <video src="assets/video/clip-toddler-eink.mp4" muted loop playsinline webkit-playsinline x5-playsinline></video>
+        </div>
+        <div class="story-col">
+          <p class="story-lead">
+            Three crisp mechanical buttons — <strong>Previous, Select, Next</strong> — right below the e-ink bookshelf.
+          </p>
+          <div class="info-card">
+            <h3>Why non-touch wins for toddlers</h3>
+            <p>Little palms can rest anywhere on the bezel without triggering random taps, pop-ups, or leaving the book.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 13: PHYSICAL NFC STORY CARDS ==================== -->
+    <section class="slide" data-title="Physical NFC Story Cards" data-notes="And sliding a physical NFC story card straight into the top slot works on the very first try — each card carries a themed bundle of Knjigice books synced from the parent's phone.">
+      <div class="kicker"><span class="dot"></span> Real User Test · Physical Story Cards</div>
+      <h2>Slide a card, open a world of stories</h2>
+
+      <div class="split-portrait">
+        <div class="hero-video-card" data-toggle-video>
+          <span class="clip-tag clip-tag--gold">NFC STORY CARD SLOT</span>
+          <video src="assets/video/clip-nfc-card.mp4" muted loop playsinline webkit-playsinline x5-playsinline></video>
+        </div>
+        <div class="story-col">
+          <p class="story-lead">
+            Even at two years old, sliding a <strong>physical NFC card</strong> into the top slot is completely intuitive — and turns choosing a bedtime story into a tactile ritual.
+          </p>
+          <div class="info-card">
+            <h3>Parent-curated cards</h3>
+            <p>Parents pick which library or AI-generated books live on each card from the Knjigice app — synced cleanly over Wi-Fi.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 14: V3.2 ROTATING 3D CAD MODELS + PCB ==================== -->
+    <section class="slide" data-title="V3.2 Rotating 3D CAD & PCB" data-notes="And here is our V3.2 prototype currently on its way! Watch the 360-degree rotating CAD model — you can also click 360° Exploded to see all internal layers spin apart, Interactive 3D to drag it yourself, or inspect our custom 2-layer break-apart PCB.">
       <div class="kicker"><span class="dot"></span> V3.2 Custom Hardware · Ordered &amp; On Its Way</div>
-      <h2>Spin the V3.2 CAD model — arriving any day</h2>
+      <h2>V3.2 hardware — 360° rotating CAD &amp; custom PCB</h2>
 
-      <div class="s6-cad-grid">
+      <div class="s-cad-grid">
         <div class="v3-stage">
           <div class="v3-tabs" id="v3Tabs">
-            <button class="v3-tab active" data-mode="cad" data-cap="Interactive V3.2-D2 3D CAD — drag to rotate 360°, click camera presets, or pull the Explode slider!">Live 3D CAD (Rotate)</button>
-            <button class="v3-tab" data-mode="img" data-img="assets/img/v3-exploded.png" data-dark="0" data-cap="Exploded V3.2-D2 assembly: Silicone bumper → front shell → 4.7&quot; e-ink → main &amp; key PCBs → battery &amp; speaker → back shell.">Exploded</button>
-            <button class="v3-tab" data-mode="img" data-img="assets/img/v3-back.png" data-dark="0" data-cap="Back 3/4: Golden NFC story card in top slot, embossed Knjigice mark, 6-slot speaker grille, 4 recessed M2 screws.">Back &amp; Card</button>
+            <button class="v3-tab active" data-mode="vid" data-src="assets/video/cad-turntable-assembled.mp4" data-cap="360° rotating V3.2-D2 CAD — teal silicone bumper, flush < ○ > keys, side volume wheel, embossed back logo &amp; golden NFC card.">360° CAD Spin</button>
+            <button class="v3-tab" data-mode="vid" data-src="assets/video/cad-turntable-exploded.mp4" data-cap="360° rotating &amp; exploding CAD — silicone bumper, front shell, 4.7&quot; e-ink, custom green PCB, battery, NFC card &amp; back shell.">360° Exploded</button>
+            <button class="v3-tab" data-mode="cad" data-cap="Interactive V3.2-D2 3D CAD — drag to rotate 360°, click camera presets, or pull the Explode slider!">Interactive 3D</button>
             <button class="v3-tab" data-mode="img" data-img="assets/img/v3-pcb-3d.jpg" data-dark="1" data-cap="Custom 2-layer break-apart PCB (ESP32-S3, e-ink drive, audio amp, NFC, 8 GB SD NAND) with snap-off key + USB-C board.">3D PCB</button>
             <button class="v3-tab" data-mode="img" data-img="assets/img/v3-pcb-2layer.png" data-dark="1" data-cap="JLCPCB 2-layer single-sided assembly layout — mouse-bite snap-off key board for a completely flat front bezel.">2-Layer PCB</button>
           </div>
           <div class="v3-viewport" id="v3Viewport">
-            <iframe id="cadFrame" data-src="cad-viewer.html" title="Interactive 3D CAD Viewer"></iframe>
-            <img id="v3Img" src="assets/img/v3-exploded.png" alt="V3 hardware render">
+            <video id="v3Vid" src="assets/video/cad-turntable-assembled.mp4" muted loop playsinline webkit-playsinline x5-playsinline style="display:block;"></video>
+            <iframe id="cadFrame" data-src="cad-viewer.html" title="Interactive 3D CAD Viewer" style="display:none;"></iframe>
+            <img id="v3Img" src="assets/img/v3-pcb-3d.jpg" alt="V3 hardware render">
           </div>
-          <div class="v3-caption" id="v3Caption">Interactive V3.2-D2 3D CAD — drag to rotate 360°, click camera presets, or pull the Explode slider!</div>
+          <div class="v3-caption" id="v3Caption">360° rotating V3.2-D2 CAD — teal silicone bumper, flush &lt; ○ &gt; keys, side volume wheel, embossed back logo &amp; golden NFC card.</div>
         </div>
 
         <div class="spec-stack">
           <div class="spec-card">
             <h3>2-Layer Break-Apart PCB</h3>
-            <p>Started at home, finished at muShenzhen: ESP32-S3 + snap-off key/USB-C daughterboard stepped back 2.75 mm so tactile switches sit flush.</p>
+            <p>ESP32-S3 + snap-off key/USB-C daughterboard stepped back 2.75 mm so 5 mm tactile switches sit completely flush.</p>
           </div>
           <div class="spec-card">
             <h3>Soldered 8 GB SD NAND</h3>
-            <p>Zero removable microSD cards for toddlers to eject or swallow. New illustrated &amp; narrated books sync over Wi-Fi from the parent app.</p>
+            <p>Zero removable microSD cards for toddlers to eject or swallow. New books sync over Wi-Fi from the parent app.</p>
           </div>
           <div class="spec-card">
             <h3>Kid-Proof Mechanical Design</h3>
-            <p>Teal silicone bumper, recessed 4.7&quot; e-ink, side thumbwheel volume gear, physical parent lock slider &amp; sliding USB-C shutter.</p>
+            <p>Teal silicone bumper, recessed 4.7&quot; e-ink, side volume gear, parent lock slider &amp; sliding USB-C shutter.</p>
           </div>
           <div class="spec-card">
             <h3>Family-Friendly Economics</h3>
-            <p>~$30–43 target landed BOM at volume → €99–129 retail, paired with collectible NFC story cards &amp; AI-generated books.</p>
+            <p>~$30–43 target landed BOM at volume → €99–129 retail, paired with collectible NFC story cards.</p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ==================== SLIDE 7: LIVE SIMULATOR + ASK ==================== -->
-    <section class="slide" data-title="Live Simulator & Next Steps" data-time="3:25 – 4:00" data-notes="And while we wait for V3 to land, you can try the live Knjigice Reader right here — click any NFC story card on the left, flip pages with < ○ >, and see real dithered Knjigice illustrations on simulated e-ink. Grab us after if you know 6-inch e-ink / Kaleido 3 suppliers, silicone molding DFM, or want to test V3 with your kids! Thank you muShenzhen!">
+    <!-- ==================== SLIDE 15: LIVE SIMULATOR + ASK ==================== -->
+    <section class="slide" data-title="Live Simulator & Next Steps" data-notes="And while V3 is in transit, try the live Knjigice Reader simulator right here — click any NFC story card on the left and flip through real dithered Knjigice books! Come find us after if you know 6-inch e-ink / Kaleido 3 suppliers, silicone molding DFM, or want to beta test V3 with your kids. Thank you muShenzhen!">
       <div class="kicker"><span class="dot"></span> Try It Live · Interactive E-Ink Simulator</div>
       <h2>Try the reader — &amp; help us build what’s next</h2>
 
-      <div class="s7-grid">
+      <div class="s-sim-grid">
         <div class="sim-shell">
           <div class="sim-bar">
             <span>Interactive Knjigice Reader · 6 English Books · Click cards or &lt; ○ &gt;</span>
@@ -677,9 +790,9 @@
 
           <div class="contact-card">
             <div class="contact-name">Aurora Makovac</div>
-            <a class="contact-url" href="https://knjigice.vercel.app/en/" target="_blank" rel="noopener">knjigice.vercel.app ↗</a>
+            <a class="contact-url" href="https://www.knjigice.si/knjige" target="_blank" rel="noopener">knjigice.si/knjige ↗</a>
             <div class="contact-hint">
-              Thanks muShenzhen! Come play with our working dev prototype, live website &amp; interactive simulator right after the talks.
+              Thanks muShenzhen! Come play with our working dev prototype &amp; live simulator right after the talks.
             </div>
           </div>
         </div>
@@ -688,7 +801,7 @@
 
     <!-- ==================== FOOTER CHROME ==================== -->
     <div class="footer-bar">
-      <div class="brand-mini" id="slideCounter">Knjigice Reader · 1 / 7</div>
+      <div class="brand-mini" id="slideCounter">Knjigice Reader · 1 / 15</div>
       <div class="nav-controls">
         <button class="icon-btn" id="prevBtn" type="button" title="Previous slide (←)">←</button>
         <div class="dots" id="dots"></div>
@@ -703,8 +816,8 @@
 
 <div class="notes-drawer" id="notesDrawer">
   <div class="notes-top">
-    <span id="notesMeta">SLIDE 1 · 0:00 – 0:25</span>
-    <span class="timer-pill" id="timerPill" title="Click to start/pause, double-click to reset 3:30 lightning timer">⏱ 00:00 / 03:30</span>
+    <span id="notesMeta">SLIDE 1</span>
+    <span class="timer-pill" id="timerPill" title="Click to start/pause, double-click to reset 3:30 timer">⏱ 00:00 / 03:30</span>
   </div>
   <div class="notes-text" id="notesText"></div>
 </div>
@@ -720,11 +833,13 @@
   const notesText = document.getElementById("notesText");
   const heroReel = document.getElementById("heroReel");
   const playReelBtn = document.getElementById("playReelBtn");
-  const muteReelBtn = document.getElementById("muteReelBtn");
   const cadFrame = document.getElementById("cadFrame");
   const simFrame = document.getElementById("simFrame");
+  const v3Vid = document.getElementById("v3Vid");
 
-  let idx = 0;
+  const reelSlideIdx = slides.findIndex(s => s.contains(heroReel));
+  const simSlideIdx = slides.findIndex(s => s.contains(simFrame));
+  let idx = -1;
 
   function fitDeck() {
     const scale = Math.min(window.innerWidth / 1280, window.innerHeight / 720);
@@ -744,9 +859,12 @@
 
   function go(nextIdx) {
     nextIdx = Math.max(0, Math.min(slides.length - 1, nextIdx));
-    if (nextIdx === idx && slides[idx].classList.contains("active")) return;
+    if (nextIdx === idx) return;
 
-    if (idx === 2 && heroReel && !heroReel.paused) heroReel.pause();
+    // Pause all videos on previous slide (keeps mobile/WeChat buttery smooth!)
+    if (idx >= 0) {
+      slides[idx].querySelectorAll("video").forEach(v => { try { v.pause(); } catch {} });
+    }
 
     idx = nextIdx;
     slides.forEach((s, i) => {
@@ -758,31 +876,27 @@
     const cur = slides[idx];
     deck.classList.toggle("is-dark", cur.dataset.dark === "true");
     counterEl.textContent = `Knjigice Reader · ${idx + 1} / ${slides.length}`;
-    notesMeta.textContent = `SLIDE ${idx + 1} — ${cur.dataset.title || ""}  ·  TARGET ${cur.dataset.time || ""}`;
+    notesMeta.textContent = `SLIDE ${idx + 1} / ${slides.length} — ${cur.dataset.title || ""}`;
     notesText.textContent = cur.dataset.notes || "";
 
-    if (idx === 5 && cadFrame && !cadFrame.src) cadFrame.src = cadFrame.dataset.src;
-    if (idx === 6 && simFrame && !simFrame.src) simFrame.src = simFrame.dataset.src;
+    if (idx === simSlideIdx && simFrame && !simFrame.src) simFrame.src = simFrame.dataset.src;
 
-    cur.querySelectorAll("[data-toggle-video] video").forEach(v => { v.play().catch(() => {}); });
+    // Auto-play ambient/single-video clip on the active slide (except narrated hero reel, which plays on click/Space)
+    cur.querySelectorAll("video").forEach(v => {
+      if (v !== heroReel && v.style.display !== "none") v.play().catch(() => {});
+    });
     history.replaceState(null, "", `#${idx + 1}`);
   }
 
   function syncReelButtons() {
-    playReelBtn.textContent = heroReel.paused ? "▶ Play Reel (Space)" : "⏸ Pause Reel (Space)";
-    muteReelBtn.textContent = heroReel.muted ? "Sound: Muted" : "Sound: On";
+    playReelBtn.textContent = heroReel.paused ? "▶ Play Video (Space)" : "⏸ Pause Video (Space)";
   }
   playReelBtn.addEventListener("click", () => {
     if (heroReel.paused) heroReel.play().catch(() => {});
     else heroReel.pause();
   });
-  muteReelBtn.addEventListener("click", () => {
-    heroReel.muted = !heroReel.muted;
-    syncReelButtons();
-  });
   heroReel.addEventListener("play", syncReelButtons);
   heroReel.addEventListener("pause", syncReelButtons);
-  heroReel.addEventListener("volumechange", syncReelButtons);
 
   document.querySelectorAll("[data-toggle-video]").forEach(card => {
     card.addEventListener("click", () => {
@@ -793,7 +907,7 @@
     });
   });
 
-  // Slide 6 switcher: Live 3D CAD iframe vs high-res CAD/PCB renders
+  // Slide 14 switcher: 360° rotating CAD videos, Interactive 3D CAD, and PCB renders
   const v3Img = document.getElementById("v3Img");
   const v3Viewport = document.getElementById("v3Viewport");
   const v3Caption = document.getElementById("v3Caption");
@@ -803,12 +917,23 @@
       v3Tabs.forEach(t => t.classList.remove("active"));
       tab.classList.add("active");
       v3Caption.textContent = tab.dataset.cap;
-      if (tab.dataset.mode === "cad") {
-        if (!cadFrame.src) cadFrame.src = cadFrame.dataset.src;
-        cadFrame.style.display = "block";
+      if (tab.dataset.mode === "vid") {
+        cadFrame.style.display = "none";
         v3Img.style.display = "none";
         v3Viewport.classList.remove("dark-bg");
+        if (v3Vid.getAttribute("src") !== tab.dataset.src) v3Vid.src = tab.dataset.src;
+        v3Vid.style.display = "block";
+        v3Vid.play().catch(() => {});
+      } else if (tab.dataset.mode === "cad") {
+        v3Vid.pause();
+        v3Vid.style.display = "none";
+        v3Img.style.display = "none";
+        if (!cadFrame.src) cadFrame.src = cadFrame.dataset.src;
+        cadFrame.style.display = "block";
+        v3Viewport.classList.remove("dark-bg");
       } else {
+        v3Vid.pause();
+        v3Vid.style.display = "none";
         cadFrame.style.display = "none";
         v3Img.src = tab.dataset.img;
         v3Img.style.display = "block";
@@ -850,7 +975,7 @@
     else if (e.key === "ArrowLeft" || e.key === "PageUp") { e.preventDefault(); go(idx - 1); }
     else if (e.key === " ") {
       e.preventDefault();
-      if (idx === 2) {
+      if (idx === reelSlideIdx) {
         if (heroReel.paused) heroReel.play().catch(() => {});
         else heroReel.pause();
       } else {
@@ -863,9 +988,6 @@
     else if (e.key.toLowerCase() === "f") {
       if (!document.fullscreenElement) document.documentElement.requestFullscreen().catch(() => {});
       else document.exitFullscreen().catch(() => {});
-    }
-    else if (/^[1-7]$/.test(e.key)) {
-      go(Number(e.key) - 1);
     }
   });
 

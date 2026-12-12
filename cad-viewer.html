@@ -44,6 +44,7 @@
     position: absolute; inset: 0; display: grid; place-items: center;
     font-size: 13px; font-weight: 600; color: #5f5548; pointer-events: none;
   }
+  body.record .hud-top, body.record .hud-bottom { display: none !important; }
 </style>
 </head>
 <body>
@@ -188,6 +189,28 @@ function addInternals() {
 
 addInternals();
 
+const isRecord = new URLSearchParams(location.search).get("record") === "1";
+if (isRecord) {
+  document.body.classList.add("record");
+  controls.autoRotate = false;
+  controls.enableDamping = false;
+}
+
+window.__cadReady = false;
+window.setTurntable = (angleRad, explodeAmt = 0, radius = 335, elevY = -55) => {
+  camera.position.set(
+    Math.sin(angleRad) * radius,
+    elevY,
+    Math.cos(angleRad) * radius
+  );
+  camera.lookAt(0, 0, 0);
+  for (const item of animated) {
+    item.mesh.position.z = item.baseZ + item.lift * explodeAmt;
+    if (item.liftY) item.mesh.position.y = item.baseY + item.liftY * explodeAmt;
+  }
+  renderer.render(scene, camera);
+};
+
 let loadedCount = 0;
 PARTS.forEach(p => {
   loader.load(`assets/cad/${p.file}`, geo => {
@@ -208,7 +231,11 @@ PARTS.forEach(p => {
     root.add(mesh);
     animated.push({ mesh, baseZ: mesh.position.z, lift: p.lift });
     loadedCount++;
-    if (loadedCount === PARTS.length) loadingEl.style.display = "none";
+    if (loadedCount === PARTS.length) {
+      loadingEl.style.display = "none";
+      window.__cadReady = true;
+      if (isRecord) window.setTurntable(0.5, 0);
+    }
   });
 });
 
@@ -261,6 +288,7 @@ explodeRange.addEventListener("input", () => {
 });
 
 function tick() {
+  if (isRecord) return;
   requestAnimationFrame(tick);
   if (targetPos) {
     camera.position.lerp(targetPos, 0.10);
