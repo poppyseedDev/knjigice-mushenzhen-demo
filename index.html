@@ -196,9 +196,9 @@
     grid-template-columns: 0.90fr 1.16fr;
     gap: 38px; align-items: center;
   }
-  .s1-title { font-size: 66px; margin: 12px 0 14px; }
+  .s1-title { font-size: 60px; margin: 12px 0 14px; line-height: 1.04; }
   .s1-title span { color: var(--teal); }
-  .s1-sub { font-size: 18.5px; line-height: 1.48; color: var(--muted); margin-bottom: 18px; }
+  .s1-sub { font-size: 18px; line-height: 1.48; color: var(--muted); margin-bottom: 18px; }
   .s1-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
   .s1-note {
     padding: 13px 16px; background: var(--linen);
@@ -206,6 +206,7 @@
     border-radius: 12px; font-size: 13.5px; line-height: 1.44; color: var(--ink);
   }
   .web-showcase {
+    position: relative;
     background: #fff; border-radius: 20px;
     border: 1.5px solid var(--line); box-shadow: var(--shadow-lg);
     overflow: hidden; display: flex; flex-direction: column;
@@ -219,6 +220,15 @@
   .web-url { font-family: var(--mono); font-size: 12px; font-weight: 650; color: var(--teal-deep); text-decoration: none; }
   .web-url:hover { text-decoration: underline; }
   .web-shot { width: 100%; height: 420px; object-fit: cover; object-position: top; display: block; background: #fbf7f0; }
+  .s1-cad-pip {
+    position: absolute; right: 14px; bottom: 14px;
+    width: 192px; background: rgba(251,247,240,0.97);
+    border: 2px solid var(--teal); border-radius: 16px;
+    padding: 6px; box-shadow: 0 14px 36px rgba(0,0,0,0.28);
+    text-align: center;
+  }
+  .s1-cad-pip video { width: 100%; height: 158px; object-fit: cover; border-radius: 10px; display: block; }
+  .s1-cad-pip span { display: block; font-size: 10.5px; font-weight: 750; color: var(--teal-deep); margin-top: 4px; letter-spacing: 0.03em; }
 
   /* ==================== SLIDE 4: FULL NARRATED DEMO REEL ==================== */
   .s-reel-header { display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; margin-bottom: 12px; }
@@ -343,7 +353,13 @@
   .ask-list li b { color: var(--ink); }
   .contact-card {
     background: linear-gradient(135deg, #0f7e8c 0%, #1c5b63 100%);
-    color: #fff; border-radius: 18px; padding: 18px 20px; box-shadow: var(--shadow-md);
+    color: #fff; border-radius: 18px; padding: 15px 18px; box-shadow: var(--shadow-md);
+    display: grid; grid-template-columns: 1fr 102px; gap: 14px; align-items: center;
+  }
+  .contact-qr {
+    width: 102px; height: 102px; border-radius: 10px;
+    background: #fff; padding: 4px; display: block;
+    box-shadow: 0 6px 16px rgba(0,0,0,0.22);
   }
   .contact-name { font-family: var(--serif); font-size: 22px; font-weight: 700; }
   .contact-url { font-family: var(--mono); font-size: 14px; color: #ffdf8e; margin-top: 4px; display: inline-block; text-decoration: none; }
@@ -408,17 +424,17 @@
     <section class="slide active" data-title="Knjigice Books Live" data-notes="Hi everyone! I'm Aurora. We already built Knjigice — a library of 251 illustrated, narrated kids' picture books in multiple languages on the web and app stores. Parents love the stories, but many are hesitant to let toddlers read from a glowing phone or iPad — especially at night. So our whole family came to Shenzhen to build a dedicated e-ink reader.">
       <div class="s1-grid">
         <div>
-          <div class="kicker"><span class="dot"></span> muShenzhen · Family Hardware Sprint</div>
-          <h1 class="s1-title">Knjigice<br><span>Reader</span></h1>
+          <div class="kicker"><span class="dot"></span> muShenzhen · 21-Day Family Hardware Sprint</div>
+          <h1 class="s1-title">251 kids’ books.<br><span>Zero glowing screens.</span></h1>
           <p class="s1-sub">
-            251 multilingual kids’ picture books live on the web &amp; app stores — now becoming a calm e-ink reader built by our family in Shenzhen.
+            We built <strong>Knjigice</strong> — a multilingual kids’ picture-book library on the web &amp; app stores — then brought our whole family to Shenzhen to build the e-ink reader it deserves.
           </p>
           <div class="s1-pills">
             <span class="pill">SL · EN · DE · SK + 16 AI Langs</span>
-            <span class="pill pill--gold">Zero Touchscreen</span>
+            <span class="pill pill--gold">Physical NFC Cards</span>
           </div>
           <div class="s1-note">
-            <strong>V3 prototype in transit:</strong> Today I’ll share our build journey, real prototype tests with Yul, rotating 3D CAD models, and a live simulator.
+            <strong>V3 prototype in transit:</strong> Today I’ll walk you through our real build journey, toddler tests with Yul, 360° CAD models, and our live simulator.
           </div>
         </div>
 
@@ -428,6 +444,10 @@
             <a class="web-url" href="https://www.knjigice.si/knjige" target="_blank" rel="noopener">knjigice.si/knjige ↗</a>
           </div>
           <video class="web-shot" src="assets/video/clip-website-books.mp4" muted loop playsinline webkit-playsinline x5-playsinline></video>
+          <div class="s1-cad-pip">
+            <video src="assets/video/cad-turntable-assembled.mp4" muted loop playsinline webkit-playsinline x5-playsinline></video>
+            <span>V3.2 E-Ink · NFC Card Slot</span>
+          </div>
         </div>
       </div>
     </section>
@@ -494,7 +514,7 @@
     <section class="slide slide--dark" data-dark="true" data-title="Full Highlight Journey Video" data-notes="Here is our 48-second highlight reel (muted so you can talk right over it live!) walking through knjigice.si, the iPad 3:50/4:10 moment, SEG Plaza, soldering with Yul, prototype testing, and our 360° rotating V3.2 CAD models. Press Space to play!">
       <div class="s-reel-header">
         <div>
-          <div class="kicker"><span class="dot"></span> Full Highlight Reel · 48s (Talk-Over Ready)</div>
+          <div class="kicker"><span class="dot"></span> Full Highlight Reel · 40s (Talk-Over Ready)</div>
           <h2>The full Shenzhen journey — from bedtime iPad to V3 hardware</h2>
         </div>
         <div class="video-controls-bar">
@@ -534,6 +554,28 @@
           <div class="info-card">
             <h3>What we sourced on foot</h3>
             <p>4.7&quot; grayscale e-ink dev panels, LiPo cells, 13.56 MHz NFC readers, crisp 5 mm tactile buttons, and compact speakers.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 6: HUAQIANGBEI PCB BOOTHS ==================== -->
+    <section class="slide" data-title="Friends at Huaqiangbei PCB Booths" data-notes="Bringing a toddler into Huaqiangbei's PCB & FPC prototyping stalls turned out to be the ultimate icebreaker — everyone was smiling and helping us find parts!">
+      <div class="kicker"><span class="dot"></span> Shenzhen Hardware Sprint · Huaqiangbei</div>
+      <h2>The warmest hardware community in Shenzhen</h2>
+
+      <div class="split-portrait">
+        <div class="hero-video-card" data-toggle-video>
+          <span class="clip-tag clip-tag--gold">HUAQIANGBEI · PCB / FPC</span>
+          <video src="assets/video/clip-hqb-booth.mp4" muted loop playsinline webkit-playsinline x5-playsinline></video>
+        </div>
+        <div class="story-col">
+          <p class="story-lead">
+            Sourcing PCBs, flexible cables, and components in <strong>Huaqiangbei</strong> with a toddler in a stroller turned every booth visit into a warm welcome.
+          </p>
+          <div class="info-card">
+            <h3>Why Shenzhen is magic</h3>
+            <p>Same-day parts, friendly vendors, and prototyping speed you simply can’t get anywhere else in the world.</p>
           </div>
         </div>
       </div>
@@ -789,11 +831,14 @@
           </div>
 
           <div class="contact-card">
-            <div class="contact-name">Aurora Makovac</div>
-            <a class="contact-url" href="https://www.knjigice.si/knjige" target="_blank" rel="noopener">knjigice.si/knjige ↗</a>
-            <div class="contact-hint">
-              Thanks muShenzhen! Come play with our working dev prototype &amp; live simulator right after the talks.
+            <div>
+              <div class="contact-name">Aurora Makovac</div>
+              <a class="contact-url" href="https://www.knjigice.si/knjige" target="_blank" rel="noopener">knjigice.si/knjige ↗</a>
+              <div class="contact-hint">
+                Scan to explore 251 free books &amp; join the V3 beta list — and come click our working prototype right after!
+              </div>
             </div>
+            <img class="contact-qr" src="assets/img/qr-knjigice.png" alt="QR code for knjigice.si/knjige">
           </div>
         </div>
       </div>
