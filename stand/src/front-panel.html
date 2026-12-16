@@ -66,14 +66,16 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    padding-bottom: 18mm;
+    padding: 14mm 12mm 28mm;
   }
   .hero-render-wrap img {
-    width: 114%;
-    height: 114%;
+    width: 98%;
+    height: 98%;
     object-fit: contain;
-    transform: translateY(-4mm);
+    transform: translateY(-2mm);
     display: block;
+    -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 85%, transparent 100%);
+    mask-image: linear-gradient(to bottom, #000 0%, #000 85%, transparent 100%);
   }
   .concept-pill {
     position: absolute;
@@ -199,10 +201,10 @@
   /* Bottom action + QR row (cleanly inside cream face with generous sage margin below) */
   .cta-row {
     display: grid;
-    grid-template-columns: 1fr 116mm;
-    gap: 20mm;
+    grid-template-columns: 1fr 122mm;
+    gap: 18mm;
     align-items: center;
-    padding: 13mm 16mm 13mm 22mm;
+    padding: 12mm 15mm 12mm 22mm;
     border-radius: 20mm;
     background: var(--sage-forest);
     color: var(--cream);
@@ -235,26 +237,26 @@
     color: var(--cream);
   }
   .cta-url {
-    font-family: var(--f-legible);
+    font-family: "Atkinson Hyperlegible", "Noto Sans CJK SC", sans-serif;
     font-weight: 700;
-    font-size: 20.5mm;
+    font-size: 19mm;
     color: var(--glow-bright);
     letter-spacing: 0.01em;
   }
   .cta-qr-box {
-    width: 116mm;
-    height: 116mm;
+    width: 122mm;
+    height: 122mm;
     border-radius: 12mm;
     background: #FFFFFF;
-    padding: 4mm;
+    padding: 3.5mm;
     display: flex;
     align-items: center;
     justify-content: center;
     box-shadow: 0 6mm 18mm rgba(0, 0, 0, 0.24);
   }
   .cta-qr-box img {
-    width: 108mm;
-    height: 108mm;
+    width: 115mm;
+    height: 115mm;
     display: block;
   }
 </style>
@@ -266,20 +268,20 @@
       <!-- LEFT: HERO PRODUCT STAGE -->
       <div class="hero-stage">
         <div class="hero-render-wrap">
-          <img src="../assets/renders/sage_hero_alpha.png" alt="Knjigice sage and cream e-ink reader front and back with NFC story cards">
+          <img src="../assets/renders/revc_hero_alpha.png" alt="Knjigice V3 rev C e-ink reader with Demo Day NFC story cards">
         </div>
         <div class="concept-pill">
           <span class="concept-dot"></span>
-          V3 sage &amp; cream concept · Try the live prototype on the counter ↑
+          V3 rev C print design · Card entry being refined · Try live demo ↑
         </div>
       </div>
 
-      <!-- RIGHT: EDITORIAL STORY + FEATURES + QR -->
+      <!-- RIGHT: EDITORIAL STORY + FEATURES + PREORDER QR -->
       <div class="story-col">
         <div>
           <div class="kicker">
             <span class="kicker-dot"></span>
-            Built in Shenzhen · Ages 2–8
+            Preorder Interest · Built in Shenzhen · Ages 2–8
           </div>
           <div class="headline">
             Slide a story card.<br>
@@ -299,7 +301,7 @@
               </svg>
             </div>
             <div>
-              <div class="p-title">Calm 4.7″ Paper-Like E-Ink</div>
+              <div class="p-title">Calm 5.2″ Paper-Like E-Ink</div>
               <div class="p-sub">16-grey storybook art — zero blue light at bedtime</div>
             </div>
           </div>
@@ -334,19 +336,19 @@
             </div>
             <div>
               <div class="p-title">Physical NFC Story Cards</div>
-              <div class="p-sub">251 multilingual books · SL · EN · DE · SK + 16 langs</div>
+              <div class="p-sub">251 multilingual books · SL · EN · ZH · DE + 16 langs</div>
             </div>
           </div>
         </div>
 
         <div class="cta-row">
           <div class="cta-left">
-            <div class="cta-badge">↑ Hands-On Demo Above</div>
-            <div class="cta-head">Try our prototype &amp; browse 251 free books</div>
-            <div class="cta-url">knjigice.si/knjige</div>
+            <div class="cta-badge">Preorder Interest · No Payment Today</div>
+            <div class="cta-head">Reserve first-batch access</div>
+            <div class="cta-url">Scan to reserve · 扫码登记预订意向</div>
           </div>
           <div class="cta-qr-box">
-            <img src="../assets/qr-knjigice.svg" alt="QR code to knjigice.si/knjige">
+            <img src="../assets/qr-preorder.svg" alt="QR code to reserve Knjigice Reader">
           </div>
         </div>
       </div>

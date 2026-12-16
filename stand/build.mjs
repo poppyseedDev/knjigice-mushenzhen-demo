@@ -111,7 +111,7 @@ const PDF_JOBS = [
     preview: "02-front-panel-155x70cm.png",
     wMm: 1550,
     hMm: 700,
-    previewW: 2400,
+    previewW: 2800,
   },
   {
     src: "stand/src/front-panel-bleed.html",

@@ -22,11 +22,12 @@ EXPECTED_PDFS = {
     "05-story-bookmarks-A4-duplex.pdf": (297.0, 210.0, 2),
 }
 
+PREORDER_URL = "https://poppyseeddev.github.io/knjigice-mushenzhen-demo/preorder.html"
 QR_PREVIEWS = [
-    ("02-front-panel-155x70cm.png", "https://www.knjigice.si/knjige"),
-    ("03-tabletop-sign-A4.png", "https://www.knjigice.si/knjige"),
-    ("04-counter-demo-mat-A3.png", "https://www.knjigice.si/knjige"),
-    ("05a-story-bookmarks-front-A4.png", "https://www.knjigice.si/knjige"),
+    ("02-front-panel-155x70cm.png", PREORDER_URL),
+    ("03-tabletop-sign-A4.png", PREORDER_URL),
+    ("04-counter-demo-mat-A3.png", PREORDER_URL),
+    ("05a-story-bookmarks-front-A4.png", PREORDER_URL),
 ]
 
 ok = True
@@ -70,21 +71,33 @@ for fname, expected_url in QR_PREVIEWS:
         single, _, _ = det.detectAndDecode(img)
         if single:
             found = [single]
+    if not found:
+        # Also test upscaled 2x crop of bottom-right quadrant for dense QR on wide banners
+        h, w = img.shape[:2]
+        roi = cv2.resize(img[h // 2 :, w // 2 :], None, fx=2.0, fy=2.0, interpolation=cv2.INTER_CUBIC)
+        single, _, _ = det.detectAndDecode(roi)
+        if single:
+            found = [single]
     if expected_url in found:
         print(f"OK   QR scan {fname:32s} -> {found[0]} (count={len(found)})")
     else:
         print(f"FAIL QR scan {fname:32s} -> got {found!r}, expected {expected_url!r}")
         ok = False
 
-print("\n=== 3. NO INVENTED BOOTH NUMBER CHECK ===")
+print("\n=== 3. NO INVENTED BOOTH NUMBER & NO STALE 4.7-INCH SPEC CHECK ===")
 bad_re = re.compile(r"\bbooth\s*(?:#|no\.?|number)?\s*\d+\b", re.I)
+stale_re = re.compile(r"4\.7[\"″'’]")
 for html in sorted(SRC.glob("*.html")):
     txt = html.read_text()
     matches = bad_re.findall(txt)
+    stale = stale_re.findall(txt)
     if matches:
         print(f"FAIL invented booth number in {html.name}: {matches}")
         ok = False
-    else:
-        print(f"OK   no booth number in {html.name}")
+    if stale:
+        print(f"FAIL stale 4.7-inch spec in {html.name}: {stale}")
+        ok = False
+    if not matches and not stale:
+        print(f"OK   clean booth/spec text in {html.name}")
 
 sys.exit(0 if ok else 1)
