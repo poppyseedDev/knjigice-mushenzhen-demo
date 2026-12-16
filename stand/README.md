@@ -16,14 +16,14 @@ Visual review gallery: open `stand/index.html` in a browser (or view previews in
 
 ## Design & Print Safeguards Applied
 
-1. **Sage & Cream Brand Cohesion (Honest Concept Framing):**
-   - Matched directly to Aurora's sage-and-cream concept colorway (`#A9BAAC` sage frame, `#FBF4E8` warm cream faceplate, `#2A4236` deep forest sage for distance contrast, `#F4CB7C` warm amber key glow).
-   - Because the sage-and-cream shell is an unapproved draft look, panels explicitly caption the renders as *"V3 sage & cream concept"* and point visitors up to test the working prototype on the counter.
-   - `hardware/v3-2-blender-render` was read read-only and never modified or merged.
+1. **Latest Print Design (V3.2-D2 rev C) + Sage & Cream Stand Style:**
+   - Stand colors follow Aurora's sage-and-cream palette (`#A9BAAC` sage frame, `#FBF4E8` warm cream, `#2A4236` deep forest sage, `#F4CB7C` amber glow).
+   - Product images are fresh Cycles renders of the latest committed print STLs (`revC-fcc0c1cc`: 5.2″ e-ink display, centered bottom USB-C at `X = 0`, left-shifted 9×3 pill-slot speaker grille, glowing `< ○ >` keys, debossed back mark) paired with our new Demo Day NFC story cards.
+   - Because no committed STL closes the top card-holder gap or widens the card entry ramp yet (handled in a separate redesign), renders frame the completed rev C angles cleanly and captions note that card-slot entry is still being finalized.
 
-2. **High-Resolution Print Imagery (No 800 px Draft Upscaling):**
-   - The existing `sage-renders/` drafts are 800 × 600 px (~33 DPI if enlarged on a 155 × 70 cm panel).
-   - Fresh high-res Cycles renders (transparent RGBA with raytraced shadow catcher + studio close-ups) were generated directly from the Blender scene into `stand/assets/renders/` so panels stay sharp at full printed scale.
+2. **Preorder Reservation Main CTA (`preorder.html`):**
+   - All stand QR codes point to `https://poppyseeddev.github.io/knjigice-mushenzhen-demo/preorder.html` (`stand/assets/qr-preorder.svg`, pure vector SVG with 4-module quiet zone, verified with OpenCV) — a bilingual EN/中文 early-access reservation page (zero payment today, prefilled email + 1-tap copy for WeChat).
+   - Screen spec updated across all stand pieces from `4.7″` to **`5.2″`** (`64.44 × 114.56 mm` = `5.17″` active area in `case_v3_d2.py`).
 
 3. **Real Fonts Embedded (Zero Print-Shop Substitution):**
    - Uses Knjigice's official OFL fonts (`Archivo SemiBold` wordmark, `Fraunces ExtraBold` display serif, `Nunito Sans` UI copy, `Atkinson Hyperlegible` specs/URLs), embedded inside every print PDF.
