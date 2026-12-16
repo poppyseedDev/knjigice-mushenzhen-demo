@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Knjigice — Top Sign 155 × 40 cm (+10 mm Bleed)</title>
+<style>
+  @page {
+    size: 1570mm 420mm;
+    margin: 0;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+  html, body {
+    width: 1570mm;
+    height: 420mm;
+    overflow: hidden;
+    background: #253B30;
+  }
+  .bleed-wrap {
+    position: relative;
+    width: 1570mm;
+    height: 420mm;
+    background: linear-gradient(112deg, #253B30 0%, #2C4639 54%, #24392E 100%);
+  }
+  /* Extend top ribbon cleanly into top bleed */
+  .top-ribbon-bleed {
+    position: absolute;
+    left: 0; right: 0; top: 0;
+    height: 20mm;
+    background: linear-gradient(90deg, #A9BAAC 0%, #A9BAAC 68%, #F0C474 100%);
+  }
+  iframe {
+    position: absolute;
+    left: 10mm;
+    top: 10mm;
+    width: 1550mm;
+    height: 400mm;
+    border: 0;
+    display: block;
+  }
+  /* Subtle corner trim marks in the 10mm bleed area (stopping 2mm short of trim line) */
+  .cm { position: absolute; background: rgba(251, 244, 232, 0.85); z-index: 10; }
+  .tl-h { top: 10mm; left: 0; width: 7mm; height: 0.4mm; }
+  .tl-v { top: 0; left: 10mm; width: 0.4mm; height: 7mm; }
+  .tr-h { top: 10mm; right: 0; width: 7mm; height: 0.4mm; }
+  .tr-v { top: 0; right: 10mm; width: 0.4mm; height: 7mm; }
+  .bl-h { bottom: 10mm; left: 0; width: 7mm; height: 0.4mm; }
+  .bl-v { bottom: 0; left: 10mm; width: 0.4mm; height: 7mm; }
+  .br-h { bottom: 10mm; right: 0; width: 7mm; height: 0.4mm; }
+  .br-v { bottom: 0; right: 10mm; width: 0.4mm; height: 7mm; }
+</style>
+</head>
+<body>
+  <div class="bleed-wrap">
+    <div class="top-ribbon-bleed"></div>
+    <iframe src="top-sign.html"></iframe>
+    <span class="cm tl-h"></span><span class="cm tl-v"></span>
+    <span class="cm tr-h"></span><span class="cm tr-v"></span>
+    <span class="cm bl-h"></span><span class="cm bl-v"></span>
+    <span class="cm br-h"></span><span class="cm br-v"></span>
+  </div>
+</body>
+</html>

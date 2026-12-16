@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Knjigice — Takeaway Story Bookmarks (4-Up A4 Duplex, 55 × 165 mm each)</title>
+<link rel="stylesheet" href="theme.css">
+<style>
+  @page {
+    size: 297mm 210mm;
+    margin: 0;
+  }
+  html, body {
+    width: 297mm;
+    margin: 0;
+    padding: 0;
+    background: #FFFFFF;
+  }
+
+  /* Perfectly centered symmetric 4-up grid so front & back align cleanly in duplex printing:
+     4 × 55mm + 3 × 12mm = 256mm -> left/right margins = 20.5mm
+     1 × 165mm -> top/bottom margins = 22.5mm */
+  .sheet {
+    position: relative;
+    width: 297mm;
+    height: 210mm;
+    background: #FFFFFF;
+    padding: 22.5mm 20.5mm;
+    display: grid;
+    grid-template-columns: repeat(4, 55mm);
+    column-gap: 12mm;
+    align-items: center;
+    page-break-after: always;
+    break-after: page;
+  }
+  .sheet:last-child {
+    page-break-after: auto;
+    break-after: auto;
+  }
+
+  .sheet-meta {
+    position: absolute;
+    left: 20.5mm;
+    right: 20.5mm;
+    bottom: 6mm;
+    display: flex;
+    justify-content: space-between;
+    font-family: var(--f-legible);
+    font-size: 2.8mm;
+    color: #8A968E;
+  }
+
+  .bm-wrap {
+    position: relative;
+    width: 55mm;
+    height: 165mm;
+  }
+
+  /* Hairline corner crop marks outside trim box */
+  .crop {
+    position: absolute;
+    pointer-events: none;
+    background: #99A69E;
+  }
+  .c-tl-h { top: 0; left: -5.5mm; width: 4mm; height: 0.25mm; }
+  .c-tl-v { top: -5.5mm; left: 0; width: 0.25mm; height: 4mm; }
+  .c-tr-h { top: 0; right: -5.5mm; width: 4mm; height: 0.25mm; }
+  .c-tr-v { top: -5.5mm; right: 0; width: 0.25mm; height: 4mm; }
+  .c-bl-h { bottom: 0; left: -5.5mm; width: 4mm; height: 0.25mm; }
+  .c-bl-v { bottom: -5.5mm; left: 0; width: 0.25mm; height: 4mm; }
+  .c-br-h { bottom: 0; right: -5.5mm; width: 4mm; height: 0.25mm; }
+  .c-br-v { bottom: -5.5mm; right: 0; width: 0.25mm; height: 4mm; }
+
+  /* FRONT BOOKMARK */
+  .bm {
+    width: 55mm;
+    height: 165mm;
+    background: var(--sage);
+    padding: 2.4mm;
+    display: flex;
+    overflow: hidden;
+  }
+  .bm-inner {
+    flex: 1;
+    border-radius: 4mm;
+    background: var(--cream);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .bm-top {
+    background: #2A4236;
+    padding: 5.5mm 4mm 4.8mm;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2mm;
+    text-align: center;
+  }
+  .bm-lockup {
+    display: flex;
+    align-items: center;
+    gap: 2.2mm;
+  }
+  .bm-lockup img {
+    width: 6.2mm;
+    height: 5.6mm;
+    display: block;
+  }
+  .bm-lockup span {
+    font-family: var(--f-wordmark);
+    font-weight: 600;
+    font-size: 6.4mm;
+    letter-spacing: -0.035em;
+    color: var(--cream);
+    line-height: 1;
+  }
+  .bm-sub {
+    font-family: var(--f-legible);
+    font-weight: 700;
+    font-size: 2.35mm;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--glow-bright);
+  }
+
+  .bm-visual {
+    padding: 3.5mm 3mm 1.5mm;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 2.5mm;
+  }
+  .bm-visual img {
+    width: 44mm;
+    height: 52mm;
+    object-fit: contain;
+    display: block;
+    -webkit-mask-image: radial-gradient(ellipse 52% 52% at 50% 48%, #000 72%, transparent 100%);
+    mask-image: radial-gradient(ellipse 52% 52% at 50% 48%, #000 72%, transparent 100%);
+  }
+  .bm-hook {
+    font-family: var(--f-display);
+    font-weight: 800;
+    font-size: 4.9mm;
+    line-height: 1.14;
+    color: var(--sage-forest);
+  }
+  .bm-hook span {
+    color: var(--sage-mid);
+  }
+  .bm-note {
+    font-family: var(--f-sans);
+    font-size: 2.65mm;
+    color: var(--ink-muted);
+    line-height: 1.28;
+  }
+
+  .bm-qr-zone {
+    background: #FFFFFF;
+    margin: 0 3.5mm 3.5mm;
+    padding: 2.8mm 2.5mm 2.6mm;
+    border-radius: 3.5mm;
+    border: 0.45mm solid var(--sage);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.6mm;
+  }
+  .bm-qr-zone img {
+    width: 30mm;
+    height: 30mm;
+    display: block;
+  }
+  .bm-url {
+    font-family: var(--f-legible);
+    font-weight: 700;
+    font-size: 3.3mm;
+    color: var(--sage-forest);
+  }
+  .bm-scan {
+    font-family: var(--f-sans);
+    font-size: 2.4mm;
+    color: var(--ink-muted);
+  }
+
+  /* BACK BOOKMARK */
+  .bm-back-inner {
+    flex: 1;
+    border-radius: 4mm;
+    background: var(--cream);
+    padding: 5.5mm 4.2mm 4.5mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .back-kicker {
+    font-family: var(--f-legible);
+    font-weight: 700;
+    font-size: 2.45mm;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--sage-mid);
+  }
+  .back-title {
+    font-family: var(--f-display);
+    font-weight: 800;
+    font-size: 5.1mm;
+    line-height: 1.16;
+    color: var(--sage-forest);
+    margin-top: 1.4mm;
+  }
+  .back-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 3mm;
+    margin: 4mm 0;
+  }
+  .back-list li {
+    padding: 2.4mm 2.8mm;
+    border-radius: 2.8mm;
+    background: var(--sage-mist);
+    border: 0.35mm solid rgba(143, 164, 148, 0.5);
+  }
+  .back-list b {
+    display: block;
+    font-family: var(--f-sans);
+    font-weight: 700;
+    font-size: 3.1mm;
+    color: var(--sage-forest);
+  }
+  .back-list span {
+    display: block;
+    font-family: var(--f-sans);
+    font-size: 2.65mm;
+    line-height: 1.3;
+    color: var(--ink-muted);
+    margin-top: 0.6mm;
+  }
+
+  .notes-box {
+    border: 0.45mm dashed var(--sage-mid);
+    border-radius: 3mm;
+    background: #FFFDF8;
+    height: 36mm;
+    padding: 2.4mm 2.8mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .notes-label {
+    font-family: var(--f-legible);
+    font-weight: 700;
+    font-size: 2.4mm;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+  }
+
+  .back-footer {
+    border-top: 0.4mm solid var(--line-warm);
+    padding-top: 2.8mm;
+    display: flex;
+    flex-direction: column;
+    gap: 1mm;
+  }
+  .bf-name {
+    font-family: var(--f-sans);
+    font-weight: 700;
+    font-size: 3.3mm;
+    color: var(--sage-forest);
+  }
+  .bf-meta {
+    font-family: var(--f-legible);
+    font-size: 2.35mm;
+    color: var(--ink-muted);
+    line-height: 1.38;
+    white-space: nowrap;
+  }
+</style>
+</head>
+<body>
+  <!-- PAGE 1: 4x FRONTS -->
+  <section class="sheet" id="sheet-front">
+    <script>
+      const frontHTML = `
+      <div class="bm-wrap">
+        <span class="crop c-tl-h"></span><span class="crop c-tl-v"></span>
+        <span class="crop c-tr-h"></span><span class="crop c-tr-v"></span>
+        <span class="crop c-bl-h"></span><span class="crop c-bl-v"></span>
+        <span class="crop c-br-h"></span><span class="crop c-br-v"></span>
+        <div class="bm">
+          <div class="bm-inner">
+            <div class="bm-top">
+              <div class="bm-lockup">
+                <img src="../assets/knjigice-mark-light.svg" alt="Knjigice mark">
+                <span>Knjigice</span>
+              </div>
+              <div class="bm-sub">Kids’ E-Ink Reader</div>
+            </div>
+            <div class="bm-visual">
+              <img src="../assets/renders/sage_front_alpha.png" alt="Knjigice sage and cream concept">
+              <div class="bm-hook">251 kids’ books.<br><span>Zero glowing screens.</span></div>
+              <div class="bm-note">V3 concept look · Paper-like e-ink &amp; NFC story cards</div>
+            </div>
+            <div class="bm-qr-zone">
+              <img src="../assets/qr-knjigice.svg" alt="QR code to knjigice.si/knjige">
+              <div class="bm-url">knjigice.si/knjige</div>
+              <div class="bm-scan">Free books &amp; V3 beta list</div>
+            </div>
+          </div>
+        </div>
+      </div>`;
+      document.currentScript.insertAdjacentHTML("afterend", frontHTML.repeat(4));
+    </script>
+    <div class="sheet-meta">
+      <span>KNJIGICE STORY BOOKMARKS · PAGE 1 (FRONT) · TRIM 55 × 165 mm</span>
+      <span>PRINT 100% SCALE ON 300–350 GSM MATTE CARDSTOCK · DUPLEX ALIGNED</span>
+    </div>
+  </section>
+
+  <!-- PAGE 2: 4x BACKS -->
+  <section class="sheet" id="sheet-back">
+    <script>
+      const backHTML = `
+      <div class="bm-wrap">
+        <span class="crop c-tl-h"></span><span class="crop c-tl-v"></span>
+        <span class="crop c-tr-h"></span><span class="crop c-tr-v"></span>
+        <span class="crop c-bl-h"></span><span class="crop c-bl-v"></span>
+        <span class="crop c-br-h"></span><span class="crop c-br-v"></span>
+        <div class="bm">
+          <div class="bm-back-inner">
+            <div>
+              <div class="back-kicker">Calm Bedtime Reading</div>
+              <div class="back-title">Built like a real book for little hands.</div>
+              <ul class="back-list">
+                <li>
+                  <b>4.7″ Paper-Like E-Ink</b>
+                  <span>16-grey illustrations, zero blue light before sleep.</span>
+                </li>
+                <li>
+                  <b>3 Tactile &lt; ○ &gt; Keys</b>
+                  <span>No touchscreen — toddlers never exit the story.</span>
+                </li>
+                <li>
+                  <b>Physical NFC Cards</b>
+                  <span>Slide a card to open curated books in 20 languages.</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="notes-box">
+              <span class="notes-label">Notes / WeChat</span>
+            </div>
+
+            <div class="back-footer">
+              <div class="bf-name">Aurora Makovac</div>
+              <div class="bf-meta">knjigice.si/knjige<br>muShenzhen Demo Day · 18 Dec 2026</div>
+            </div>
+          </div>
+        </div>
+      </div>`;
+      document.currentScript.insertAdjacentHTML("afterend", backHTML.repeat(4));
+    </script>
+    <div class="sheet-meta">
+      <span>KNJIGICE STORY BOOKMARKS · PAGE 2 (BACK) · TRIM 55 × 165 mm</span>
+      <span>SYMMETRIC MARGINS (20.5 mm L/R · 22.5 mm T/B) FOR CLEAN DOUBLE-SIDED CUTTING</span>
+    </div>
+  </section>
+</body>
+</html>

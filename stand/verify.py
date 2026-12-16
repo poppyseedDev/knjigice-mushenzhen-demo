@@ -1,0 +1,90 @@
+#!/usr/bin/env python3
+"""Automated QA verification for Knjigice Demo Day stand PDFs and previews."""
+import re
+import sys
+from pathlib import Path
+import cv2
+import numpy as np
+from PIL import Image
+
+STAND = Path(__file__).resolve().parent
+PRINT = STAND / "print"
+PREV = STAND / "previews"
+SRC = STAND / "src"
+
+EXPECTED_PDFS = {
+    "01-top-sign-155x40cm.pdf": (1550.0, 400.0, 1),
+    "01-top-sign-155x40cm-bleed10mm.pdf": (1570.0, 420.0, 1),
+    "02-front-panel-155x70cm.pdf": (1550.0, 700.0, 1),
+    "02-front-panel-155x70cm-bleed10mm.pdf": (1570.0, 720.0, 1),
+    "03-tabletop-sign-A4.pdf": (210.0, 297.0, 1),
+    "04-counter-demo-mat-A3.pdf": (420.0, 297.0, 1),
+    "05-story-bookmarks-A4-duplex.pdf": (297.0, 210.0, 2),
+}
+
+QR_PREVIEWS = [
+    ("02-front-panel-155x70cm.png", "https://www.knjigice.si/knjige"),
+    ("03-tabletop-sign-A4.png", "https://www.knjigice.si/knjige"),
+    ("04-counter-demo-mat-A3.png", "https://www.knjigice.si/knjige"),
+    ("05a-story-bookmarks-front-A4.png", "https://www.knjigice.si/knjige"),
+]
+
+ok = True
+
+print("=== 1. PDF DIMENSIONS & EMBEDDED FONTS ===")
+for name, (exp_w, exp_h, exp_pages) in EXPECTED_PDFS.items():
+    p = PRINT / name
+    if not p.exists():
+        print(f"FAIL missing PDF: {name}")
+        ok = False
+        continue
+    raw = p.read_bytes()
+    boxes = re.findall(rb"/MediaBox\s*\[\s*([0-9.\s]+)\]", raw)
+    fonts = re.findall(rb"/FontFile2\b", raw)
+    if len(boxes) != exp_pages:
+        print(f"FAIL {name}: expected {exp_pages} pages, found {len(boxes)}")
+        ok = False
+    nums = [float(x) for x in boxes[0].split()]
+    w_mm = (nums[2] - nums[0]) * 25.4 / 72.0
+    h_mm = (nums[3] - nums[1]) * 25.4 / 72.0
+    size_ok = abs(w_mm - exp_w) < 1.0 and abs(h_mm - exp_h) < 1.0
+    font_ok = len(fonts) > 0
+    status = "OK  " if (size_ok and font_ok) else "FAIL"
+    if not (size_ok and font_ok):
+        ok = False
+    print(f"{status} {name:38s} {w_mm:7.2f} x {h_mm:6.2f} mm | pages={len(boxes)} | embedded_ttf={len(fonts)} | {len(raw)/1024:.0f} KB")
+
+print("\n=== 2. PREVIEW DIMENSIONS & QR CODE SCAN CHECK ===")
+det = cv2.QRCodeDetector()
+for img_path in sorted(PREV.glob("*.png")):
+    im = Image.open(img_path)
+    print(f"PNG  {img_path.name:38s} {im.size[0]} x {im.size[1]} px")
+
+for fname, expected_url in QR_PREVIEWS:
+    p = PREV / fname
+    img = cv2.imread(str(p))
+    # Try whole image and multi-QR detection
+    retval, decoded_list, _, _ = det.detectAndDecodeMulti(img)
+    found = [d for d in (decoded_list or []) if d]
+    if not found:
+        single, _, _ = det.detectAndDecode(img)
+        if single:
+            found = [single]
+    if expected_url in found:
+        print(f"OK   QR scan {fname:32s} -> {found[0]} (count={len(found)})")
+    else:
+        print(f"FAIL QR scan {fname:32s} -> got {found!r}, expected {expected_url!r}")
+        ok = False
+
+print("\n=== 3. NO INVENTED BOOTH NUMBER CHECK ===")
+bad_re = re.compile(r"\bbooth\s*(?:#|no\.?|number)?\s*\d+\b", re.I)
+for html in sorted(SRC.glob("*.html")):
+    txt = html.read_text()
+    matches = bad_re.findall(txt)
+    if matches:
+        print(f"FAIL invented booth number in {html.name}: {matches}")
+        ok = False
+    else:
+        print(f"OK   no booth number in {html.name}")
+
+sys.exit(0 if ok else 1)

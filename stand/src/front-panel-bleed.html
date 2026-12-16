@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Knjigice — Front Panel 155 × 70 cm (+10 mm Bleed)</title>
+<style>
+  @page {
+    size: 1570mm 720mm;
+    margin: 0;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+  html, body {
+    width: 1570mm;
+    height: 720mm;
+    overflow: hidden;
+    background: #A1B5A5;
+  }
+  .bleed-wrap {
+    position: relative;
+    width: 1570mm;
+    height: 720mm;
+    background: linear-gradient(155deg, #B2C3B5 0%, #A1B5A5 55%, #94A898 100%);
+  }
+  iframe {
+    position: absolute;
+    left: 10mm;
+    top: 10mm;
+    width: 1550mm;
+    height: 700mm;
+    border: 0;
+    display: block;
+  }
+  /* Corner trim marks in the 10mm bleed area */
+  .cm { position: absolute; background: rgba(33, 42, 36, 0.78); z-index: 10; }
+  .tl-h { top: 10mm; left: 0; width: 7mm; height: 0.45mm; }
+  .tl-v { top: 0; left: 10mm; width: 0.45mm; height: 7mm; }
+  .tr-h { top: 10mm; right: 0; width: 7mm; height: 0.45mm; }
+  .tr-v { top: 0; right: 10mm; width: 0.45mm; height: 7mm; }
+  .bl-h { bottom: 10mm; left: 0; width: 7mm; height: 0.45mm; }
+  .bl-v { bottom: 0; left: 10mm; width: 0.45mm; height: 7mm; }
+  .br-h { bottom: 10mm; right: 0; width: 7mm; height: 0.45mm; }
+  .br-v { bottom: 0; right: 10mm; width: 0.45mm; height: 7mm; }
+</style>
+</head>
+<body>
+  <div class="bleed-wrap">
+    <iframe src="front-panel.html"></iframe>
+    <span class="cm tl-h"></span><span class="cm tl-v"></span>
+    <span class="cm tr-h"></span><span class="cm tr-v"></span>
+    <span class="cm bl-h"></span><span class="cm bl-v"></span>
+    <span class="cm br-h"></span><span class="cm br-v"></span>
+  </div>
+</body>
+</html>

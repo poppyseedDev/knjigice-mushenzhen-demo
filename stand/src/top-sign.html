@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Knjigice — Top Sign (155 × 40 cm)</title>
+<link rel="stylesheet" href="theme.css">
+<style>
+  @page {
+    size: 1550mm 400mm;
+    margin: 0;
+  }
+  html, body {
+    width: 1550mm;
+    height: 400mm;
+    overflow: hidden;
+  }
+
+  .panel {
+    position: relative;
+    width: 1550mm;
+    height: 400mm;
+    background:
+      radial-gradient(ellipse 460mm 420mm at 1345mm 215mm, rgba(169, 186, 172, 0.24) 0%, rgba(42, 66, 54, 0) 72%),
+      radial-gradient(ellipse 680mm 460mm at 280mm 210mm, rgba(97, 128, 109, 0.20) 0%, rgba(42, 66, 54, 0) 70%),
+      linear-gradient(112deg, #253B30 0%, #2C4639 54%, #24392E 100%);
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    /* Generous safe zone: 54mm top (clears awning flap & ties), 38mm bottom, 54mm sides */
+    padding: 54mm 56mm 38mm 56mm;
+  }
+
+  /* Subtle pebble border echoing the sage reader shell */
+  .frame-line {
+    position: absolute;
+    left: 22mm;
+    right: 22mm;
+    top: 24mm;
+    bottom: 20mm;
+    border: 2.4mm solid rgba(169, 186, 172, 0.30);
+    border-radius: 26mm;
+    pointer-events: none;
+  }
+
+  /* Warm top trim ribbon hidden gracefully under awning or giving crisp edge */
+  .top-ribbon {
+    position: absolute;
+    left: 0; right: 0; top: 0;
+    height: 10mm;
+    background: linear-gradient(90deg, #A9BAAC 0%, #A9BAAC 68%, #F0C474 100%);
+  }
+
+  .grid {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    height: 100%;
+    display: grid;
+    grid-template-columns: 492mm 4mm 668mm 264mm;
+    align-items: center;
+    column-gap: 4mm;
+  }
+
+  /* LEFT: Brand lockup */
+  .brand-col {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 17mm;
+    padding-right: 26mm;
+  }
+  .lockup {
+    display: flex;
+    align-items: center;
+    gap: 18mm;
+  }
+  .mark {
+    width: 84mm;
+    height: 75mm;
+    display: block;
+    flex-shrink: 0;
+  }
+  .brand-name {
+    font-family: var(--f-wordmark);
+    font-weight: 600;
+    font-size: 98mm;
+    line-height: 0.92;
+    letter-spacing: -0.038em;
+    color: var(--cream);
+  }
+  .brand-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 9mm;
+    align-self: flex-start;
+    padding: 8mm 17mm;
+    border-radius: 999mm;
+    background: rgba(251, 244, 232, 0.11);
+    border: 1.8mm solid rgba(169, 186, 172, 0.42);
+    color: #E7F0EA;
+    font-family: var(--f-legible);
+    font-weight: 700;
+    font-size: 18.5mm;
+    letter-spacing: 0.10em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+  .brand-dot {
+    width: 8.5mm;
+    height: 8.5mm;
+    border-radius: 50%;
+    background: var(--glow-bright);
+    flex-shrink: 0;
+  }
+
+  /* DIVIDER */
+  .divider {
+    width: 2.6mm;
+    height: 222mm;
+    border-radius: 999mm;
+    background: linear-gradient(180deg, rgba(169,186,172,0.12) 0%, rgba(169,186,172,0.58) 50%, rgba(169,186,172,0.12) 100%);
+    justify-self: center;
+  }
+
+  /* CENTER: 2-second readable marquee hook */
+  .hook-col {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 22mm;
+    padding: 0 18mm 0 28mm;
+  }
+  .headline {
+    font-family: var(--f-display);
+    font-weight: 800;
+    font-size: 57mm;
+    line-height: 1.08;
+    letter-spacing: -0.022em;
+    color: var(--cream);
+    white-space: nowrap;
+  }
+  .headline .amber {
+    color: var(--glow-bright);
+  }
+  .pillars {
+    display: flex;
+    align-items: center;
+    gap: 14mm;
+    font-family: var(--f-sans);
+    font-weight: 700;
+    font-size: 21.5mm;
+    color: #DCE8E0;
+    letter-spacing: 0.005em;
+    white-space: nowrap;
+  }
+  .sep {
+    width: 5.5mm;
+    height: 5.5mm;
+    border-radius: 50%;
+    background: var(--sage);
+    opacity: 0.78;
+    flex-shrink: 0;
+  }
+
+  /* RIGHT: Framed cream pebble housing the sage-and-cream reader render */
+  .visual-col {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    height: 100%;
+  }
+  .pebble-window {
+    position: relative;
+    width: 256mm;
+    height: 294mm;
+    border-radius: 36mm;
+    background:
+      radial-gradient(circle at 50% 48%, #FFFDF8 0%, #F5EAD6 100%);
+    border: 5.5mm solid var(--sage);
+    box-shadow: 0 12mm 28mm rgba(12, 22, 17, 0.34);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+  .pebble-window img {
+    width: 118%;
+    height: 118%;
+    object-fit: contain;
+    transform: translateY(3mm);
+    display: block;
+    -webkit-mask-image: radial-gradient(ellipse 56% 56% at 50% 49%, #000 74%, transparent 100%);
+    mask-image: radial-gradient(ellipse 56% 56% at 50% 49%, #000 74%, transparent 100%);
+  }
+</style>
+</head>
+<body>
+  <div class="panel">
+    <div class="top-ribbon"></div>
+    <div class="frame-line"></div>
+
+    <div class="grid">
+      <div class="brand-col">
+        <div class="lockup">
+          <img class="mark" src="../assets/knjigice-mark-light.svg" alt="Knjigice mark">
+          <div class="brand-name">Knjigice</div>
+        </div>
+        <div class="brand-tag">
+          <span class="brand-dot"></span>
+          Kids’ E-Ink Story Reader
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="hook-col">
+        <div class="headline">
+          251 kids’ books.<br>
+          <span class="amber">Zero glowing screens.</span>
+        </div>
+        <div class="pillars">
+          <span>Paper-like E-Ink</span>
+          <span class="sep"></span>
+          <span>3 Tactile Keys</span>
+          <span class="sep"></span>
+          <span>NFC Story Cards</span>
+        </div>
+      </div>
+
+      <div class="visual-col">
+        <div class="pebble-window">
+          <img src="../assets/renders/sage_front_alpha.png" alt="Knjigice sage and cream e-ink reader concept">
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
