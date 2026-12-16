@@ -12,6 +12,7 @@ Visual review gallery: open `stand/index.html` in a browser (or view previews in
 | **3. Tabletop Sign Insert** | **A4** (210 × 297 mm; scales identically to **A5**) | `03-tabletop-sign-A4.pdf` | `03-tabletop-sign-A4.png` | 250–300 gsm matte cardstock (fits organizer sign holder) |
 | **4. Counter Demo Mat & Card Tray** | **A3** landscape (420 × 297 mm) | `04-counter-demo-mat-A3.pdf` | `04-counter-demo-mat-A3.png` | 250–300 gsm + **matte lamination** (3× real-size CR80 card slots) |
 | **5. Takeaway Story Bookmarks** | **55 × 165 mm** (4-up A4 duplex) | `05-story-bookmarks-A4-duplex.pdf` | `05a-story-bookmarks-front-A4.png`, `05b-story-bookmarks-back-A4.png` | 10–15 sheets 300–350 gsm matte cardstock, duplex 100% scale, trim at crop marks |
+| **6. NFC Story Cards (6 Books + 1 Alt)** | **54.0 × 85.6 mm** (ISO CR80, R 3.18 mm) | `stand/cards/print/01..06.pdf` (+3 mm bleed) & `all-6-cards-A4-sheets.pdf` | `stand/cards/previews/00-nfc-cards-collection-preview.png` & `01..06.png` | UV print on blank CR80 NTAG215 PVC cards (+3 mm bleed PDFs) or print A4 matte adhesive vinyl stickers & apply to blank CR80 cards |
 
 ## Design & Print Safeguards Applied
 
