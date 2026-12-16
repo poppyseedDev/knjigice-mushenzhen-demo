@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Knjigice Stand Drafts — muShenzhen Demo Day (18 Dec 2026)</title>
+<link rel="stylesheet" href="src/theme.css">
+<style>
+  body {
+    background: #F4EFE6;
+    color: var(--ink);
+    font-family: var(--f-sans);
+    line-height: 1.5;
+  }
+  .wrap {
+    max-width: 1220px;
+    margin: 0 auto;
+    padding: 36px 24px 80px;
+  }
+  .hero-header {
+    background: linear-gradient(120deg, #253B30 0%, #2E4A3C 100%);
+    color: var(--cream);
+    border-radius: 24px;
+    padding: 34px 38px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    box-shadow: 0 18px 42px rgba(29, 48, 39, 0.16);
+  }
+  .hh-brand {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .hh-brand img {
+    width: 44px;
+    height: 40px;
+  }
+  .hh-kicker {
+    font-family: var(--f-legible);
+    font-weight: 700;
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--glow-bright);
+  }
+  .hh-title {
+    font-family: var(--f-display);
+    font-weight: 800;
+    font-size: 32px;
+    line-height: 1.12;
+    margin-top: 4px;
+  }
+  .hh-sub {
+    color: #D7E5DC;
+    font-size: 15px;
+    margin-top: 6px;
+    max-width: 680px;
+  }
+  .hh-links {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 18px;
+    border-radius: 999px;
+    text-decoration: none;
+    font-family: var(--f-legible);
+    font-weight: 700;
+    font-size: 13.5px;
+    transition: transform 0.12s ease;
+  }
+  .btn:hover { transform: translateY(-1px); }
+  .btn-amber { background: var(--glow-bright); color: var(--sage-night); }
+  .btn-sage { background: var(--sage-forest); color: var(--cream); }
+  .btn-outline { background: #FFFDF8; color: var(--sage-forest); border: 1.5px solid var(--sage); }
+
+  .section-head {
+    margin: 44px 0 18px;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+    border-bottom: 1.5px solid #DDD3C2;
+    padding-bottom: 10px;
+  }
+  .section-head h2 {
+    font-family: var(--f-display);
+    font-weight: 800;
+    font-size: 26px;
+    color: var(--sage-forest);
+  }
+  .section-head span {
+    font-family: var(--f-legible);
+    font-size: 13.5px;
+    color: var(--ink-muted);
+  }
+
+  .card {
+    background: #FFFDF8;
+    border: 1.5px solid #DFD4C2;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 10px 28px rgba(33, 42, 36, 0.06);
+    margin-bottom: 26px;
+  }
+  .card-preview {
+    background: #EBE4D8;
+    padding: 18px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  .card-preview img {
+    max-width: 100%;
+    max-height: 680px;
+    border-radius: 10px;
+    box-shadow: 0 10px 26px rgba(33, 42, 36, 0.14);
+    display: block;
+    cursor: zoom-in;
+  }
+  .card-preview--dual {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  .card-body {
+    padding: 20px 24px 22px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 18px;
+  }
+  .card-info { max-width: 720px; }
+  .pill-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+  .pill {
+    padding: 4px 11px;
+    border-radius: 999px;
+    background: var(--sage-mist);
+    color: var(--sage-forest);
+    font-family: var(--f-legible);
+    font-weight: 700;
+    font-size: 12px;
+  }
+  .pill--amber { background: var(--glow-soft); color: #6E4707; }
+  .card-body h3 {
+    font-family: var(--f-display);
+    font-weight: 800;
+    font-size: 22px;
+    color: var(--sage-forest);
+  }
+  .card-body p {
+    font-size: 14.5px;
+    color: var(--ink-muted);
+    margin-top: 6px;
+  }
+  .card-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+  }
+
+  .grid-2 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+    gap: 22px;
+  }
+  .info-panel {
+    background: #FFFDF8;
+    border: 1.5px solid #DFD4C2;
+    border-radius: 18px;
+    padding: 22px 24px;
+  }
+  .info-panel h3 {
+    font-family: var(--f-display);
+    font-weight: 800;
+    font-size: 20px;
+    color: var(--sage-forest);
+    margin-bottom: 10px;
+  }
+  .info-panel ul {
+    padding-left: 18px;
+    color: var(--ink-muted);
+    font-size: 14px;
+  }
+  .info-panel li { margin-bottom: 7px; }
+  .info-panel strong { color: var(--ink); }
+
+  /* Lightbox */
+  .lb {
+    position: fixed; inset: 0;
+    background: rgba(18, 26, 21, 0.92);
+    display: none; align-items: center; justify-content: center;
+    padding: 24px; z-index: 999; cursor: zoom-out;
+  }
+  .lb.open { display: flex; }
+  .lb img { max-width: 96vw; max-height: 94vh; border-radius: 8px; box-shadow: 0 20px 60px rgba(0,0,0,0.5); }
+
+  @media (max-width: 780px) {
+    .card-preview--dual { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="hero-header">
+      <div>
+        <div class="hh-brand">
+          <img src="assets/knjigice-mark-light.svg" alt="Knjigice mark">
+          <div>
+            <div class="hh-kicker">muShenzhen Demo Day · Friday 18 Dec 2026 · Space B, OCT-LOFT</div>
+            <div class="hh-title">Knjigice Booth &amp; Print Drafts</div>
+          </div>
+        </div>
+        <p class="hh-sub">
+          Sage-and-cream stand system matched to the V3 reader concept renders. All vector PDFs use embedded OFL Knjigice fonts, pure vector QR codes (<code>knjigice.si/knjige</code>), and freshly rendered high-res Blender Cycles imagery — with no invented booth number.
+        </p>
+      </div>
+      <div class="hh-links">
+        <a class="btn btn-amber" href="../index.html">← Back to Demo Deck</a>
+        <a class="btn btn-outline" href="README.md">Print &amp; Setup Guide</a>
+      </div>
+    </header>
+
+    <!-- FULL BOOTH MOCKUP -->
+    <div class="section-head">
+      <h2>0. Full Cart Elevation Mockup</h2>
+      <span>All 5 pieces scaled on the 200 × 155 cm organizer cart</span>
+    </div>
+    <article class="card">
+      <div class="card-preview">
+        <img src="previews/00-booth-elevation-mockup.png" alt="Full Knjigice booth elevation mockup" data-zoom>
+      </div>
+      <div class="card-body">
+        <div class="card-info">
+          <div class="pill-row">
+            <span class="pill">200 × 155 cm Cart</span>
+            <span class="pill pill--amber">No Booth Number Invented</span>
+            <span class="pill">Sage &amp; Cream Direction</span>
+          </div>
+          <h3>Whole-Booth Visual Balance</h3>
+          <p>Deep forest sage Top Sign contrasts cleanly against the yellow-striped canopy and white frame; warm cream Front Panel mirrors the reader’s sage rim + cream inset face. Tabletop Sign Holder and A3 Counter Demo Mat organize hands-on testing right at counter height.</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- REQUIRED PANELS -->
+    <div class="section-head">
+      <h2>1 &amp; 2. Required Cart Display Panels</h2>
+      <span>Exact sizes from Exhibitor Guide p. 5–6 · Exact-trim &amp; +10 mm bleed PDFs</span>
+    </div>
+
+    <article class="card">
+      <div class="card-preview">
+        <img src="previews/01-top-sign-155x40cm.png" alt="Top sign 155 x 40 cm preview" data-zoom>
+      </div>
+      <div class="card-body">
+        <div class="card-info">
+          <div class="pill-row">
+            <span class="pill">155 × 40 cm</span>
+            <span class="pill">5.4 cm Top Safe Zone</span>
+            <span class="pill">Vector PDF + Embedded Fonts</span>
+          </div>
+          <h3>Top Sign — Canopy Marquee</h3>
+          <p>Readable from 10+ meters across Space B: 11 cm <strong>Knjigice</strong> wordmark, 6 cm Fraunces hook (<em>“251 kids’ books. Zero glowing screens.”</em>), and high-res sage reader vignette. Top margin clears the awning overhang and mounting ties.</p>
+        </div>
+        <div class="card-actions">
+          <a class="btn btn-sage" href="print/01-top-sign-155x40cm.pdf" target="_blank">Exact-Trim PDF</a>
+          <a class="btn btn-outline" href="print/01-top-sign-155x40cm-bleed10mm.pdf" target="_blank">+10 mm Bleed PDF</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="card-preview">
+        <img src="previews/02-front-panel-155x70cm.png" alt="Front panel 155 x 70 cm preview" data-zoom>
+      </div>
+      <div class="card-body">
+        <div class="card-info">
+          <div class="pill-row">
+            <span class="pill">155 × 70 cm</span>
+            <span class="pill">2000 px Cycles Hero Render</span>
+            <span class="pill">12 × 12 cm Vector QR</span>
+          </div>
+          <h3>Front Panel — Cart Skirt</h3>
+          <p>Left stage showcases a freshly rendered transparent Cycles pair (front + back + story cards) honestly labeled as the <em>V3 sage &amp; cream concept</em> while directing eyes up to the live counter prototype. Top &amp; bottom safe zones protect against counter overhang and floor shadow.</p>
+        </div>
+        <div class="card-actions">
+          <a class="btn btn-sage" href="print/02-front-panel-155x70cm.pdf" target="_blank">Exact-Trim PDF</a>
+          <a class="btn btn-outline" href="print/02-front-panel-155x70cm-bleed10mm.pdf" target="_blank">+10 mm Bleed PDF</a>
+        </div>
+      </div>
+    </article>
+
+    <!-- TABLETOP & TAKEAWAY ADDITIONS -->
+    <div class="section-head">
+      <h2>3, 4 &amp; 5. Countertop Sign, Demo Mat &amp; Takeaway Bookmarks</h2>
+      <span>Hands-on visitor flow at counter height</span>
+    </div>
+
+    <article class="card">
+      <div class="card-preview">
+        <img src="previews/03-tabletop-sign-A4.png" alt="Tabletop sign holder insert A4 preview" data-zoom>
+      </div>
+      <div class="card-body">
+        <div class="card-info">
+          <div class="pill-row">
+            <span class="pill">A4 (210 × 297 mm)</span>
+            <span class="pill">Scales Identically to A5</span>
+            <span class="pill pill--amber">Eye-Level QR + Lucky Draw Cue</span>
+          </div>
+          <h3>Tabletop Sign Holder Insert</h3>
+          <p>Sized for the organizer-provided sign holder on the counter. Features 2-step hands-on instructions with high-res Cycles close-ups of the NFC card collar and glowing tactile keys, an effortless eye-level QR code (50 × 50 mm), supplier/DFM asks, and a reminder that useful feedback earns a Lucky Draw ticket.</p>
+        </div>
+        <div class="card-actions">
+          <a class="btn btn-sage" href="print/03-tabletop-sign-A4.pdf" target="_blank">Download A4 PDF</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="card-preview">
+        <img src="previews/04-counter-demo-mat-A3.png" alt="A3 counter demo placemat preview" data-zoom>
+      </div>
+      <div class="card-body">
+        <div class="card-info">
+          <div class="pill-row">
+            <span class="pill">A3 Landscape (420 × 297 mm)</span>
+            <span class="pill">1:1 CR80 Card Slots (54 × 85.6 mm)</span>
+            <span class="pill">Matte Laminated Recommended</span>
+          </div>
+          <h3>Counter Demo Mat &amp; NFC Card Tray</h3>
+          <p>Turns the bare wooden cart into an unmistakable self-guided try-it station: a resting spot for the working prototype on the left and three real-scale CR80 story card outlines on the right so visitors immediately know to pick up the hardware and slide cards in.</p>
+        </div>
+        <div class="card-actions">
+          <a class="btn btn-sage" href="print/04-counter-demo-mat-A3.pdf" target="_blank">Download A3 PDF</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="card-preview card-preview--dual">
+        <img src="previews/05a-story-bookmarks-front-A4.png" alt="Story bookmarks front 4-up A4 preview" data-zoom>
+        <img src="previews/05b-story-bookmarks-back-A4.png" alt="Story bookmarks back 4-up A4 preview" data-zoom>
+      </div>
+      <div class="card-body">
+        <div class="card-info">
+          <div class="pill-row">
+            <span class="pill">4-Up A4 Landscape Duplex</span>
+            <span class="pill">55 × 165 mm Each</span>
+            <span class="pill">Crop Marks + Symmetric Margins</span>
+          </div>
+          <h3>Takeaway Story Bookmarks (Front &amp; Back)</h3>
+          <p>Bookish keepsakes that mirror Knjigice’s physical story cards. Print 10–15 sheets double-sided on 300–350 gsm matte cardstock (40–60 bookmarks) and cut along the hairline crop marks. Includes a blank “Notes / WeChat” box on the back.</p>
+        </div>
+        <div class="card-actions">
+          <a class="btn btn-sage" href="print/05-story-bookmarks-A4-duplex.pdf" target="_blank">Download Duplex A4 PDF</a>
+        </div>
+      </div>
+    </article>
+
+    <!-- PRINT & QUALITY NOTES -->
+    <div class="section-head">
+      <h2>Print-Shop Specs &amp; Quality Safeguards</h2>
+      <span>Room 302, Building C3, OCT-LOFT (24h walk-in)</span>
+    </div>
+    <div class="grid-2">
+      <div class="info-panel">
+        <h3>Recommended Print Substrates</h3>
+        <ul>
+          <li><strong>Top Sign (155 × 40 cm):</strong> 5 mm KT board or PVC foam board with <em>matte</em> anti-glare lamination (avoids overhead spotlights washing out the deep sage). Bring zip-ties or removable heavy-duty mounting strips.</li>
+          <li><strong>Front Panel (155 × 70 cm):</strong> 5 mm KT board / PVC foam board with matte lamination.</li>
+          <li><strong>Tabletop Sign (A4 / A5):</strong> 250–300 gsm matte cardstock. Check organizer sign holder size on Friday morning or print one A4 and one scaled A5 copy (same √2 ratio!).</li>
+          <li><strong>Counter Demo Mat (A3):</strong> 250–300 gsm paper with <em>matte</em> lamination so cards slide smoothly and smudges wipe clean.</li>
+          <li><strong>Story Bookmarks (A4 Duplex):</strong> 10–15 sheets of 300–350 gsm uncoated or matte cardstock, duplex-printed at 100% scale, trimmed cleanly on the guillotine.</li>
+        </ul>
+      </div>
+      <div class="info-panel">
+        <h3>Print &amp; Hall Hazards Addressed</h3>
+        <ul>
+          <li><strong>No low-res 800 px upscaling:</strong> Re-rendered 4 high-resolution Cycles sage shots (up to 2000 px transparent alpha + raytraced shadows) read-only from the Blender scene without touching or merging the branch.</li>
+          <li><strong>Fonts embedded:</strong> Official OFL Knjigice fonts (Archivo, Fraunces, Nunito Sans, Atkinson Hyperlegible) embedded directly into every PDF.</li>
+          <li><strong>QR reliability:</strong> Replaced the 360 px raster QR (which had an undersized 0.9-module border) with an exact vector SVG QR with a full 4-module white quiet zone — verified programmatically against <code>https://www.knjigice.si/knjige</code>.</li>
+          <li><strong>Honest prototype framing:</strong> Sage renders are clearly labeled as the V3 concept look so visitors aren’t confused when picking up the working SLA/3D-printed prototype on the counter.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="lb" id="lb"><img id="lbImg" alt="Zoomed preview"></div>
+  <script>
+    const lb = document.getElementById("lb");
+    const lbImg = document.getElementById("lbImg");
+    document.querySelectorAll("[data-zoom]").forEach((img) => {
+      img.addEventListener("click", () => {
+        lbImg.src = img.src;
+        lb.classList.add("open");
+      });
+    });
+    lb.addEventListener("click", () => lb.classList.remove("open"));
+    window.addEventListener("keydown", (e) => { if (e.key === "Escape") lb.classList.remove("open"); });
+  </script>
+</body>
+</html>
