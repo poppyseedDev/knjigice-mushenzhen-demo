@@ -47,6 +47,12 @@
   font-weight: 700;
   font-style: normal;
 }
+@font-face {
+  font-family: "Noto Sans CJK SC";
+  src: url("../assets/fonts/NotoSansCJK-Regular.woff2") format("woff2");
+  font-weight: 400 700;
+  font-style: normal;
+}
 
 :root {
   /* Palette derived directly from Aurora's sage-and-cream reader renders */
