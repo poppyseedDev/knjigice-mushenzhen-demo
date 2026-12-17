@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Knjigice — Front Panel (155 × 70 cm · Blue Edition)</title>
+<title>Knjigice — Front Panel (155 × 70 cm)</title>
 <link rel="stylesheet" href="theme.css">
 <style>
   @page {
@@ -15,50 +15,49 @@
     overflow: hidden;
   }
 
-  /* Entire panel in calm storybook blues: cerulean outer rim + deep twilight-blue canvas + airy sky-blue product stage */
+  /* Mirrors Aurora's sage outer rim + warm inset cream faceplate */
   .outer-shell {
     position: relative;
     width: 1550mm;
     height: 700mm;
-    background: linear-gradient(155deg, #7FA9C9 0%, #5F90B5 55%, #4B7BA0 100%);
+    background: linear-gradient(155deg, #B2C3B5 0%, #A1B5A5 55%, #94A898 100%);
     padding: 19mm;
     display: flex;
   }
 
-  .blue-face {
+  .cream-face {
     position: relative;
     flex: 1;
     height: 100%;
     border-radius: 34mm;
     background:
-      radial-gradient(ellipse 760mm 560mm at 1240mm 210mm, rgba(96, 152, 196, 0.28) 0%, rgba(26, 58, 90, 0) 70%),
-      linear-gradient(128deg, #1B3D5E 0%, #224D74 52%, #183654 100%);
-    box-shadow: inset 0 0 0 2.4mm rgba(186, 218, 240, 0.28);
-    /* Safe zones: clears wooden counter lip overhang at top & floor shadow at bottom */
-    padding: 34mm 42mm 38mm 42mm;
+      radial-gradient(ellipse 680mm 500mm at 1280mm 160mm, rgba(227, 237, 230, 0.55) 0%, rgba(251, 244, 232, 0) 70%),
+      linear-gradient(180deg, #FDF8EE 0%, #F9F0DF 100%);
+    box-shadow: inset 0 0 0 2.2mm rgba(143, 164, 148, 0.35);
+    /* Safe zone inside cream face: clears counter overhang at top & floor shadow at bottom */
+    padding: 32mm 40mm 36mm 40mm;
     display: grid;
-    grid-template-columns: 625mm 1fr;
-    column-gap: 48mm;
+    grid-template-columns: 655mm 1fr;
+    column-gap: 44mm;
     align-items: stretch;
     overflow: hidden;
   }
 
-  /* LEFT: Airy sky-blue stage so the warm cream V3 rev C reader & soft shadows pop cleanly */
+  /* LEFT: Hero stage with 2000px transparent Cycles render + NFC cards */
   .hero-stage {
     position: relative;
     height: 100%;
     min-height: 0;
     border-radius: 26mm;
     background:
-      radial-gradient(ellipse 520mm 420mm at 50% 44%, #F0F7FC 0%, #D9EBF5 64%, #C7DFEE 100%);
-    border: 2.4mm solid rgba(169, 206, 232, 0.65);
+      radial-gradient(ellipse 520mm 420mm at 50% 46%, #F4F9F5 0%, #DFECE4 64%, #D2E3D9 100%);
+    border: 2.2mm solid rgba(143, 164, 148, 0.42);
     display: flex;
     flex-direction: column;
     justify-content: flex-end;
     align-items: center;
     padding: 0;
     overflow: hidden;
-    box-shadow: 0 12mm 28mm rgba(10, 26, 44, 0.30);
   }
   .hero-render-wrap {
     position: relative;
@@ -67,16 +66,16 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 10mm 0 24mm;
+    padding: 14mm 12mm 28mm;
   }
   .hero-render-wrap img {
-    width: 102%;
-    height: 102%;
+    width: 98%;
+    height: 98%;
     object-fit: contain;
     transform: translateY(-2mm);
     display: block;
-    -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 84%, transparent 100%);
-    mask-image: linear-gradient(to bottom, #000 0%, #000 84%, transparent 100%);
+    -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 85%, transparent 100%);
+    mask-image: linear-gradient(to bottom, #000 0%, #000 85%, transparent 100%);
   }
   .concept-pill {
     position: absolute;
@@ -87,156 +86,201 @@
     z-index: 3;
     display: inline-flex;
     align-items: center;
-    gap: 8mm;
-    padding: 7.5mm 17mm;
+    gap: 9mm;
+    padding: 8mm 18mm;
     border-radius: 999mm;
-    background: rgba(255, 253, 250, 0.96);
-    border: 1.8mm solid rgba(108, 154, 189, 0.55);
-    font-family: "Atkinson Hyperlegible", "Noto Sans CJK SC", sans-serif;
+    background: rgba(255, 253, 248, 0.96);
+    border: 1.8mm solid rgba(143, 164, 148, 0.65);
+    font-family: var(--f-legible);
     font-weight: 700;
-    font-size: 16mm;
-    color: #1B3D5E;
+    font-size: 16.5mm;
+    color: var(--sage-forest);
     letter-spacing: 0.01em;
-    box-shadow: 0 5mm 16mm rgba(15, 36, 58, 0.16);
+    box-shadow: 0 5mm 16mm rgba(33, 42, 36, 0.14);
   }
   .concept-dot {
-    width: 7mm;
-    height: 7mm;
+    width: 7.5mm;
+    height: 7.5mm;
     border-radius: 50%;
-    background: #E8A93E;
+    background: var(--glow);
     flex-shrink: 0;
   }
 
-  /* RIGHT: Minimal bold headline + 1-line specs + GIANT Preorder QR hero */
+  /* RIGHT: Top-weighted editorial copy + 3 pillars + preorder QR card */
   .story-col {
     height: 100%;
     min-height: 0;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    padding: 4mm 0 2mm;
+    padding: 2mm 0;
   }
 
-  .top-copy {
-    display: flex;
-    flex-direction: column;
-    gap: 12mm;
+  .kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 9mm;
+    font-family: var(--f-legible);
+    font-weight: 700;
+    font-size: 16.5mm;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--sage-mid);
+    margin-bottom: 8mm;
+    white-space: nowrap;
+  }
+  .kicker-dot {
+    width: 7.5mm;
+    height: 7.5mm;
+    border-radius: 50%;
+    background: var(--glow);
+    flex-shrink: 0;
   }
 
   .headline {
     font-family: var(--f-display);
     font-weight: 800;
-    font-size: 62mm;
+    font-size: 55mm;
     line-height: 1.03;
-    letter-spacing: -0.024em;
-    color: #FAF6EE;
+    letter-spacing: -0.025em;
+    color: var(--sage-forest);
   }
   .headline em {
     font-style: italic;
-    color: #F6CF80;
-  }
-  .headline-zh {
-    font-family: "Noto Sans CJK SC", sans-serif;
-    font-weight: 700;
-    font-size: 31mm;
-    letter-spacing: 0.05em;
-    color: #E2F1FB;
-    -webkit-text-stroke: 0.4mm currentColor;
-    paint-order: stroke fill;
+    color: var(--sage-mid);
   }
 
-  .spec-strip {
+  .pillars {
+    display: flex;
+    flex-direction: column;
+    gap: 11mm;
+    margin: 0;
+  }
+  .pillar {
+    display: grid;
+    grid-template-columns: 40mm 1fr;
+    gap: 16mm;
+    align-items: center;
+    padding: 10mm 18mm;
+    border-radius: 16mm;
+    background: rgba(255, 253, 248, 0.88);
+    border: 1.8mm solid var(--line-warm);
+  }
+  .p-icon {
+    width: 40mm;
+    height: 40mm;
+    border-radius: 12mm;
+    background: var(--sage-mist);
+    border: 1.6mm solid var(--sage);
     display: flex;
     align-items: center;
-    gap: 14mm;
-    font-family: "Nunito Sans", "Noto Sans CJK SC", sans-serif;
+    justify-content: center;
+  }
+  .p-icon--amber {
+    background: var(--glow-soft);
+    border-color: #E2BE79;
+  }
+  .p-icon svg {
+    width: 24mm;
+    height: 24mm;
+  }
+  .p-title {
+    font-family: var(--f-sans);
     font-weight: 700;
-    font-size: 22mm;
-    color: #C7E2F4;
-    letter-spacing: 0.005em;
+    font-size: 22.5mm;
+    line-height: 1.14;
+    color: var(--ink);
     white-space: nowrap;
   }
-  .sep {
-    width: 6mm;
-    height: 6mm;
-    border-radius: 50%;
-    background: #8CB9D9;
-    flex-shrink: 0;
+  .p-title .zh {
+    color: var(--sage-mid);
+    font-weight: 700;
+    margin-left: 5mm;
+  }
+  .p-sub {
+    font-family: var(--f-sans);
+    font-weight: 400;
+    font-size: 17.5mm;
+    line-height: 1.22;
+    color: var(--ink-muted);
+    margin-top: 2mm;
+    white-space: nowrap;
   }
 
-  /* Giant Preorder CTA + Oversized 220 x 220 mm Vector QR Code */
-  .preorder-hero {
+  /* Bottom action + QR row (cleanly inside cream face with generous sage margin below) */
+  .cta-row {
     display: grid;
-    grid-template-columns: 1fr 240mm;
-    gap: 28mm;
+    grid-template-columns: 1fr 122mm;
+    gap: 18mm;
     align-items: center;
-    padding: 20mm 22mm 20mm 28mm;
-    border-radius: 26mm;
-    background: rgba(13, 33, 54, 0.56);
-    border: 2.2mm solid rgba(152, 196, 228, 0.38);
-    box-shadow: 0 12mm 28mm rgba(8, 22, 38, 0.28);
+    padding: 12mm 15mm 12mm 22mm;
+    border-radius: 20mm;
+    background: var(--sage-forest);
+    color: var(--cream);
   }
   .cta-left {
     display: flex;
     flex-direction: column;
-    gap: 12mm;
+    gap: 6.5mm;
   }
   .cta-badge {
     display: inline-flex;
     align-items: center;
+    gap: 8mm;
     align-self: flex-start;
-    padding: 6.5mm 16mm;
+    padding: 4.8mm 13mm;
     border-radius: 999mm;
-    background: #F6CF80;
-    color: #16304B;
-    font-family: "Atkinson Hyperlegible", "Noto Sans CJK SC", sans-serif;
+    background: var(--glow-bright);
+    color: var(--sage-night);
+    font-family: var(--f-legible);
     font-weight: 700;
-    font-size: 18mm;
-    letter-spacing: 0.06em;
+    font-size: 14.8mm;
+    letter-spacing: 0.04em;
     text-transform: uppercase;
+    white-space: nowrap;
   }
   .cta-head {
     font-family: var(--f-display);
     font-weight: 800;
-    font-size: 40mm;
-    line-height: 1.07;
-    letter-spacing: -0.02em;
-    color: #FAF6EE;
+    font-size: 25.5mm;
+    line-height: 1.12;
+    color: var(--cream);
+    white-space: nowrap;
   }
-  .cta-sub {
-    font-family: "Atkinson Hyperlegible", "Noto Sans CJK SC", sans-serif;
+  .cta-url {
+    font-family: var(--f-legible);
     font-weight: 700;
-    font-size: 22mm;
-    line-height: 1.32;
-    color: #C7E2F4;
+    font-size: 19mm;
+    color: var(--glow-bright);
+    letter-spacing: 0.01em;
+    white-space: nowrap;
   }
-
   .cta-qr-box {
-    width: 240mm;
-    height: 240mm;
-    border-radius: 18mm;
+    width: 122mm;
+    height: 122mm;
+    border-radius: 12mm;
     background: #FFFFFF;
-    padding: 8mm;
+    padding: 3.5mm;
     display: flex;
     align-items: center;
     justify-content: center;
-    box-shadow: 0 10mm 26mm rgba(6, 18, 32, 0.38);
+    box-shadow: 0 6mm 18mm rgba(0, 0, 0, 0.24);
   }
   .cta-qr-box img {
-    width: 224mm;
-    height: 224mm;
+    width: 115mm;
+    height: 115mm;
     display: block;
   }
 </style>
 </head>
 <body>
   <div class="outer-shell">
-    <div class="blue-face">
+    <div class="cream-face">
 
-      <!-- LEFT: HERO PRODUCT STAGE (V3 rev C + Demo Day NFC cards on airy sky-blue) -->
+      <!-- LEFT: HERO PRODUCT STAGE -->
       <div class="hero-stage">
         <div class="hero-render-wrap">
-          <img src="../assets/renders/revc_hero_alpha.png" alt="Knjigice V3 rev C e-ink reader with Demo Day NFC story cards">
+          <img src="../assets/renders/revc_hero_alpha.png" alt="Knjigice e-ink reader with Demo Day NFC story cards">
         </div>
         <div class="concept-pill">
           <span class="concept-dot"></span>
@@ -244,28 +288,76 @@
         </div>
       </div>
 
-      <!-- RIGHT: MINIMAL BILINGUAL COPY + GIANT PREORDER QR -->
+      <!-- RIGHT: EDITORIAL STORY + FEATURES + PREORDER QR -->
       <div class="story-col">
-        <div class="top-copy">
-          <div class="headline">
-            Slide a card.<br>
-            Read <em>like paper.</em>
+        <div>
+          <div class="kicker">
+            <span class="kicker-dot"></span>
+            Preorder Interest · Ages 2–8 · 深圳研发
           </div>
-          <div class="headline-zh">插卡即读 · 护眼墨水屏</div>
-          <div class="spec-strip">
-            <span>5.2″ E-Ink</span>
-            <span class="sep"></span>
-            <span>3 Tactile Keys</span>
-            <span class="sep"></span>
-            <span>NFC Story Cards</span>
+          <div class="headline">
+            Slide a story card.<br>
+            Read <em>like paper.</em>
           </div>
         </div>
 
-        <div class="preorder-hero">
+        <div class="pillars">
+          <div class="pillar">
+            <div class="p-icon">
+              <!-- E-Ink Book Page SVG -->
+              <svg viewBox="0 0 48 48" fill="none" stroke="#2A4236" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="8" y="6" width="32" height="36" rx="5"/>
+                <rect x="14" y="12" width="20" height="14" rx="2" fill="#A9BAAC" fill-opacity="0.45"/>
+                <line x1="14" y1="32" x2="34" y2="32"/>
+                <line x1="14" y1="37" x2="27" y2="37"/>
+              </svg>
+            </div>
+            <div>
+              <div class="p-title">Calm 5.2″ Paper-Like E-Ink <span class="zh">· 护眼墨水屏</span></div>
+              <div class="p-sub">16-grey storybook art — zero blue light at bedtime</div>
+            </div>
+          </div>
+
+          <div class="pillar">
+            <div class="p-icon p-icon--amber">
+              <!-- 3 Tactile Buttons < o > SVG -->
+              <svg viewBox="0 0 48 48" fill="none" stroke="#2A4236" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="4" y="15" width="13" height="18" rx="6.5" fill="#F4CB7C" fill-opacity="0.55"/>
+                <circle cx="24" cy="24" r="6" fill="#61806D"/>
+                <rect x="31" y="15" width="13" height="18" rx="6.5" fill="#F4CB7C" fill-opacity="0.55"/>
+                <polyline points="12,20.5 8.5,24 12,27.5"/>
+                <polyline points="36,20.5 39.5,24 36,27.5"/>
+              </svg>
+            </div>
+            <div>
+              <div class="p-title">3 Glowing Tactile Keys &lt; ○ &gt; <span class="zh">· 实体按键</span></div>
+              <div class="p-sub">Non-touch bezel — little hands never exit the book</div>
+            </div>
+          </div>
+
+          <div class="pillar">
+            <div class="p-icon">
+              <!-- Physical NFC Story Card SVG -->
+              <svg viewBox="0 0 48 48" fill="none" stroke="#2A4236" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="11" y="6" width="26" height="32" rx="4" fill="#FBF4E8"/>
+                <path d="M18 19a8 8 0 0 1 12 0"/>
+                <path d="M21 23a4 4 0 0 1 6 0"/>
+                <circle cx="24" cy="26.5" r="1.4" fill="#2A4236"/>
+                <path d="M8 32v7a3 3 0 0 0 3 3h26a3 3 0 0 0 3-3v-7"/>
+              </svg>
+            </div>
+            <div>
+              <div class="p-title">Physical NFC Story Cards <span class="zh">· 实体故事卡</span></div>
+              <div class="p-sub">251 multilingual books · SL · EN · ZH · DE + 16 langs</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="cta-row">
           <div class="cta-left">
-            <div class="cta-badge">Preorder · 预订</div>
-            <div class="cta-head">Reserve<br>first-batch access</div>
-            <div class="cta-sub">Scan to reserve · 扫码登记预订意向</div>
+            <div class="cta-badge">Early-Access Preorder · 第一批预订</div>
+            <div class="cta-head">Reserve first-batch access</div>
+            <div class="cta-url">Scan to reserve · 扫码登记预订意向</div>
           </div>
           <div class="cta-qr-box">
             <img src="../assets/qr-preorder.svg" alt="QR code to reserve Knjigice Reader">

@@ -86,7 +86,7 @@ for fname, expected_url in QR_PREVIEWS:
 
 print("\n=== 3. NO BOOTH NUMBER, NO STALE 4.7-INCH SPEC, NO 'NO PAYMENT' & NO REVISION LABELS ===")
 bad_re = re.compile(r"\bbooth\s*(?:#|no\.?|number)?\s*\d+\b", re.I)
-stale_re = re.compile(r"4\.7[\"″'’]")
+stale_re = re.compile(r"4\.7[\"″'’]|6[\"″'’]\s*e-?ink|kaleido\s*3", re.I)
 nopay_re = re.compile(r"no\s+payment|zero\s+payment|payment\s+today|无需今日付款", re.I)
 rev_re = re.compile(r"\b(v3|rev\s*[a-z0-9]|rev3)\b", re.I)
 printed_srcs = [SRC / n for n in ("top-sign.html", "front-panel.html", "tabletop-sign.html", "counter-mat.html", "bookmarks-a4.html")]
