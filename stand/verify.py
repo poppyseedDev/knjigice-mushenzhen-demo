@@ -84,20 +84,26 @@ for fname, expected_url in QR_PREVIEWS:
         print(f"FAIL QR scan {fname:32s} -> got {found!r}, expected {expected_url!r}")
         ok = False
 
-print("\n=== 3. NO INVENTED BOOTH NUMBER & NO STALE 4.7-INCH SPEC CHECK ===")
+print("\n=== 3. NO INVENTED BOOTH NUMBER, NO STALE 4.7-INCH SPEC & NO 'NO PAYMENT' CHECK ===")
 bad_re = re.compile(r"\bbooth\s*(?:#|no\.?|number)?\s*\d+\b", re.I)
 stale_re = re.compile(r"4\.7[\"″'’]")
-for html in sorted(SRC.glob("*.html")):
-    txt = html.read_text()
-    matches = bad_re.findall(txt)
-    stale = stale_re.findall(txt)
+nopay_re = re.compile(r"no\s+payment|zero\s+payment|payment\s+today|无需今日付款", re.I)
+check_files = sorted(SRC.glob("*.html")) + [STAND / "index.html", STAND / "README.md", STAND.parent / "preorder.html"]
+for f in check_files:
+    txt = f.read_text()
+    matches = bad_re.findall(txt) if f.parent == SRC else []
+    stale = stale_re.findall(txt) if f.parent == SRC else []
+    nopay = nopay_re.findall(txt)
     if matches:
-        print(f"FAIL invented booth number in {html.name}: {matches}")
+        print(f"FAIL invented booth number in {f.name}: {matches}")
         ok = False
     if stale:
-        print(f"FAIL stale 4.7-inch spec in {html.name}: {stale}")
+        print(f"FAIL stale 4.7-inch spec in {f.name}: {stale}")
         ok = False
-    if not matches and not stale:
-        print(f"OK   clean booth/spec text in {html.name}")
+    if nopay:
+        print(f"FAIL forbidden payment wording in {f.name}: {nopay}")
+        ok = False
+    if not matches and not stale and not nopay:
+        print(f"OK   clean text in {f.relative_to(STAND.parent)}")
 
 sys.exit(0 if ok else 1)
