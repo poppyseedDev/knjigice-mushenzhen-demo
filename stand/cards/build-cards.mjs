@@ -348,7 +348,7 @@ function buildA4SixUpHTML(primaryCards) {
 </html>`;
 }
 
-function buildCollectionOverviewHTML(primaryCards, altCard) {
+function buildCollectionOverviewHTML(primaryCards) {
   const cardTile = (c, badge) => `
     <div class="tile">
       <div class="tile-cards">
@@ -566,13 +566,10 @@ function buildCollectionOverviewHTML(primaryCards, altCard) {
 
     <div class="bottom-strip">
       <div class="sub-panel">
-        <div class="sp-info">
-          <span class="sp-tag">Alternate Cover Option</span>
-          <h3>Anka Bananka (9:16 Watercolor)</h3>
-          <p><strong>cover-images.png</strong> shows a single boy matching <em>book.json</em> with generous sky headroom, while <strong>cover-images-34.png</strong> (top-left) has richer gouache color matching the Shenzhen tales. Both print PDFs are included.</p>
-        </div>
-        <div class="alt-mini-wrap">
-          <div class="alt-mini-scale">${renderCardFront(altCard, "../assets/covers", { bleedMm: 0, radiusMm: 3.18 })}</div>
+        <div class="sp-info" style="max-width:520px;">
+          <span class="sp-tag">Print &amp; Physical Spec</span>
+          <h3>ISO CR80 · 54.0 × 85.6 mm (R 3.18 mm)</h3>
+          <p>Exact credit-card size matching Yoto reference cards &amp; the Knjigice card slot. Individual <code>60.0 × 91.6 mm</code> (+3 mm bleed) PDFs ready for UV PVC printing, plus a 6-up A4 sheet for matte adhesive stickers onto blank CR80 NTAG215 cards. Anka Bananka uses the single-boy 9:16 watercolor cover.</p>
         </div>
       </div>
 
@@ -606,7 +603,6 @@ async function main() {
   fs.mkdirSync(FRONTS_DIR, { recursive: true });
 
   const primaryCards = CARDS.filter((c) => c.primary);
-  const altCard = CARDS.find((c) => !c.primary);
 
   // Write generated HTML templates into stand/cards/src/
   for (const card of CARDS) {
@@ -615,7 +611,7 @@ async function main() {
     fs.writeFileSync(path.join(SRC_DIR, `${card.id}-front.html`), buildCleanFrontOnlyHTML(card));
   }
   fs.writeFileSync(path.join(SRC_DIR, "all-6-cards-a4.html"), buildA4SixUpHTML(primaryCards));
-  fs.writeFileSync(path.join(SRC_DIR, "collection-overview.html"), buildCollectionOverviewHTML(primaryCards, altCard));
+  fs.writeFileSync(path.join(SRC_DIR, "collection-overview.html"), buildCollectionOverviewHTML(primaryCards));
 
   const { server, port } = await startServer(REPO_ROOT);
   const browser = await chromium.launch({

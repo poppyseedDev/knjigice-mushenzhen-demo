@@ -8,41 +8,19 @@ export const CARDS = [
     id: "01-anka-bananka",
     slug: "anka-bananka",
     primary: true,
-    cover: "anka-bananka-34.png",
+    cover: "anka-bananka-alt.png",
     lang: "sl",
     // Front typography
     frontTitle: "Anka Bananka",
     frontSub: "Knjigice Original",
     frontFont: "display", // Fraunces
-    titleTheme: "dark-warm", // Deep warm cocoa on sunlit golden sky
+    titleTheme: "dark-warm", // Deep warm cocoa on sunlit sky
     titleSizeMm: 6.4,
-    // Custom cover framing (864x1184 is 0.730 ratio vs CR80 0.631 -> gentle side trim keeps all 3 boys cleanly inside!)
-    posX: "50%",
-    posY: "42%",
-    scale: 1.0,
-    // Back design (inspired by Yoto golden back, harmonized to Knjigice warm cream-amber!)
-    backTheme: "cream-gold",
-    backCategory: "Stories · Knjigice Original",
-    backSlotTitle: "Anka Bananka",
-    backCreditsLine1: "Anka Bananka",
-    backCreditsLine2: "Zgodba o krivih bananah in zlatem večeru",
-    backCreditsLine3: "Slovenian Original · NFC Story Card · knjigice.si",
-  },
-  {
-    id: "01b-anka-bananka-alt",
-    slug: "anka-bananka",
-    primary: false, // Alternate cover option for Aurora's review
-    cover: "anka-bananka-alt.png",
-    lang: "sl",
-    frontTitle: "Anka Bananka",
-    frontSub: "Knjigice Original",
-    frontFont: "display",
-    titleTheme: "dark-warm",
-    titleSizeMm: 6.4,
-    // 768x1376 (9:16) watercolor single-boy cover: huge luminous sky, keep boy & path centered below
+    // 768x1376 (9:16) single-boy watercolor cover: generous sky headroom, single boy & banana path cleanly centered
     posX: "50%",
     posY: "72%",
     scale: 1.0,
+    // Back design (warm golden-cream harmonizing with Anka Bananka's sunset & reference card)
     backTheme: "cream-gold",
     backCategory: "Stories · Knjigice Original",
     backSlotTitle: "Anka Bananka",

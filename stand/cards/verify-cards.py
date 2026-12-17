@@ -11,7 +11,6 @@ PREV = CARDS / "previews"
 
 SINGLE_PDFS = [
     "01-anka-bananka.pdf",
-    "01b-anka-bananka-alt.pdf",
     "02-kamen-ki-odgovarja.pdf",
     "03-stolp-ki-je-iskal-dim.pdf",
     "04-sedem-vil-na-sedmih-vrhovih.pdf",

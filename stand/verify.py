@@ -84,16 +84,23 @@ for fname, expected_url in QR_PREVIEWS:
         print(f"FAIL QR scan {fname:32s} -> got {found!r}, expected {expected_url!r}")
         ok = False
 
-print("\n=== 3. NO INVENTED BOOTH NUMBER, NO STALE 4.7-INCH SPEC & NO 'NO PAYMENT' CHECK ===")
+print("\n=== 3. NO BOOTH NUMBER, NO STALE 4.7-INCH SPEC, NO 'NO PAYMENT' & NO REVISION LABELS ===")
 bad_re = re.compile(r"\bbooth\s*(?:#|no\.?|number)?\s*\d+\b", re.I)
 stale_re = re.compile(r"4\.7[\"″'’]")
 nopay_re = re.compile(r"no\s+payment|zero\s+payment|payment\s+today|无需今日付款", re.I)
+rev_re = re.compile(r"\b(v3|rev\s*[a-z0-9]|rev3)\b", re.I)
+printed_srcs = [SRC / n for n in ("top-sign.html", "front-panel.html", "tabletop-sign.html", "counter-mat.html", "bookmarks-a4.html")]
 check_files = sorted(SRC.glob("*.html")) + [STAND / "index.html", STAND / "README.md", STAND.parent / "preorder.html"]
 for f in check_files:
     txt = f.read_text()
+    # Strip HTML comments & alt/title attributes when checking visible printed text for revision labels
+    visible = re.sub(r"<!--.*?-->", "", txt, flags=re.S)
+    visible = re.sub(r"<style.*?</style>", "", visible, flags=re.S)
+    visible = re.sub(r"<[^>]+>", " ", visible)
     matches = bad_re.findall(txt) if f.parent == SRC else []
     stale = stale_re.findall(txt) if f.parent == SRC else []
     nopay = nopay_re.findall(txt)
+    revs = rev_re.findall(visible) if f in printed_srcs else []
     if matches:
         print(f"FAIL invented booth number in {f.name}: {matches}")
         ok = False
@@ -103,7 +110,10 @@ for f in check_files:
     if nopay:
         print(f"FAIL forbidden payment wording in {f.name}: {nopay}")
         ok = False
-    if not matches and not stale and not nopay:
+    if revs:
+        print(f"FAIL visible revision label in {f.name}: {revs}")
+        ok = False
+    if not matches and not stale and not nopay and not revs:
         print(f"OK   clean text in {f.relative_to(STAND.parent)}")
 
 sys.exit(0 if ok else 1)

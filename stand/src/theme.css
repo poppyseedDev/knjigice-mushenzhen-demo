@@ -77,8 +77,8 @@
 
   --f-wordmark: "Archivo", sans-serif;
   --f-display: "Fraunces", Georgia, serif;
-  --f-sans: "Nunito Sans", sans-serif;
-  --f-legible: "Atkinson Hyperlegible", sans-serif;
+  --f-sans: "Nunito Sans", "Noto Sans CJK SC", sans-serif;
+  --f-legible: "Atkinson Hyperlegible", "Noto Sans CJK SC", sans-serif;
 }
 
 * {

@@ -92,7 +92,7 @@
     border-radius: 999mm;
     background: rgba(255, 253, 250, 0.96);
     border: 1.8mm solid rgba(108, 154, 189, 0.55);
-    font-family: var(--f-legible);
+    font-family: "Atkinson Hyperlegible", "Noto Sans CJK SC", sans-serif;
     font-weight: 700;
     font-size: 16mm;
     color: #1B3D5E;
@@ -120,13 +120,13 @@
   .top-copy {
     display: flex;
     flex-direction: column;
-    gap: 16mm;
+    gap: 12mm;
   }
 
   .headline {
     font-family: var(--f-display);
     font-weight: 800;
-    font-size: 66mm;
+    font-size: 62mm;
     line-height: 1.03;
     letter-spacing: -0.024em;
     color: #FAF6EE;
@@ -135,15 +135,24 @@
     font-style: italic;
     color: #F6CF80;
   }
+  .headline-zh {
+    font-family: "Noto Sans CJK SC", sans-serif;
+    font-weight: 700;
+    font-size: 31mm;
+    letter-spacing: 0.05em;
+    color: #E2F1FB;
+    -webkit-text-stroke: 0.4mm currentColor;
+    paint-order: stroke fill;
+  }
 
   .spec-strip {
     display: flex;
     align-items: center;
     gap: 14mm;
-    font-family: var(--f-sans);
+    font-family: "Nunito Sans", "Noto Sans CJK SC", sans-serif;
     font-weight: 700;
-    font-size: 24mm;
-    color: #D5E8F5;
+    font-size: 22mm;
+    color: #C7E2F4;
     letter-spacing: 0.005em;
     white-space: nowrap;
   }
@@ -180,10 +189,10 @@
     border-radius: 999mm;
     background: #F6CF80;
     color: #16304B;
-    font-family: var(--f-legible);
+    font-family: "Atkinson Hyperlegible", "Noto Sans CJK SC", sans-serif;
     font-weight: 700;
     font-size: 18mm;
-    letter-spacing: 0.08em;
+    letter-spacing: 0.06em;
     text-transform: uppercase;
   }
   .cta-head {
@@ -231,17 +240,18 @@
         </div>
         <div class="concept-pill">
           <span class="concept-dot"></span>
-          V3 rev C · Try live demo above ↑
+          Try the live demo above ↑ · 欢迎上手体验
         </div>
       </div>
 
-      <!-- RIGHT: MINIMAL COPY + GIANT PREORDER QR -->
+      <!-- RIGHT: MINIMAL BILINGUAL COPY + GIANT PREORDER QR -->
       <div class="story-col">
         <div class="top-copy">
           <div class="headline">
             Slide a card.<br>
             Read <em>like paper.</em>
           </div>
+          <div class="headline-zh">插卡即读 · 护眼墨水屏</div>
           <div class="spec-strip">
             <span>5.2″ E-Ink</span>
             <span class="sep"></span>
@@ -253,9 +263,9 @@
 
         <div class="preorder-hero">
           <div class="cta-left">
-            <div class="cta-badge">Preorder</div>
+            <div class="cta-badge">Preorder · 预订</div>
             <div class="cta-head">Reserve<br>first-batch access</div>
-            <div class="cta-sub">Scan to reserve · 扫码预订意向</div>
+            <div class="cta-sub">Scan to reserve · 扫码登记预订意向</div>
           </div>
           <div class="cta-qr-box">
             <img src="../assets/qr-preorder.svg" alt="QR code to reserve Knjigice Reader">
