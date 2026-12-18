@@ -182,6 +182,15 @@
     box-shadow: 0 0 0 3px rgba(97, 128, 109, 0.16);
   }
 
+  .hp-field {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+    pointer-events: none;
+  }
+
   .row-2 {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -270,17 +279,12 @@
     border: 1.5px solid var(--amber);
   }
 
-  .honesty {
-    margin-top: 16px;
-    padding: 14px 16px;
-    border-radius: 14px;
-    background: #F4ECDD;
-    border: 1px solid var(--line);
-    font-size: 13px;
+  .privacy-note {
+    margin-top: 14px;
+    font-size: 12.5px;
     color: var(--ink-muted);
-    line-height: 1.5;
+    line-height: 1.45;
   }
-  .honesty strong { color: var(--sage-forest); }
 
   .secondary-links {
     margin-top: 18px;
@@ -332,24 +336,26 @@
 
     <section class="card">
       <h2>Sign up for updates / 登记关注与绘本偏好</h2>
-      <p class="sub">Get progress emails as we build Knjigice and tell us what languages and stories you want.</p>
+      <p class="sub">Leave your email or WeChat ID to hear about Knjigice progress and shape upcoming books.</p>
 
       <form id="signupForm">
+        <input class="hp-field" type="text" id="hp" name="_hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+
         <div class="row-2">
           <div class="field">
-            <label for="name">Your Name / 姓名</label>
+            <label for="name">Your Name / 姓名 *</label>
             <input id="name" name="name" type="text" placeholder="e.g. Alex Chen" required>
           </div>
           <div class="field">
             <label for="email">Email / 邮箱</label>
-            <input id="email" name="email" type="email" placeholder="you@example.com" required>
+            <input id="email" name="email" type="email" placeholder="you@example.com">
           </div>
         </div>
 
         <div class="row-2">
           <div class="field">
-            <label for="wechat">WeChat ID (optional) / 微信号（选填）</label>
-            <input id="wechat" name="wechat" type="text" placeholder="Optional WeChat ID">
+            <label for="wechat">WeChat ID / 微信号</label>
+            <input id="wechat" name="wechat" type="text" placeholder="Email or WeChat — at least one">
           </div>
           <div class="field">
             <label for="bookLang">Preferred Book Language / 绘本语言</label>
@@ -392,11 +398,11 @@
           <button type="submit" id="submitBtn" class="btn btn-primary">Sign Up for Updates · 提交登记</button>
         </div>
         <div class="status" id="statusBox" role="status" aria-live="polite"></div>
-      </form>
 
-      <div class="honesty" id="draftNote">
-        <strong>Setup status:</strong> Waiting for Aurora’s private signup endpoint (Cloudflare Worker / Formspree / Tencent Docs) to be connected so submissions save directly to her private list.
-      </div>
+        <p class="privacy-note">
+          Your contact details are stored privately for Knjigice updates only and are never shared publicly. · 您的联系方式仅用于发送 Knjigice 进展通知，绝不公开。
+        </p>
+      </form>
     </section>
 
     <div class="secondary-links">
@@ -411,50 +417,52 @@
     </div>
   </div>
 
+  <script src="signup-config.js"></script>
   <script>
-    // Set to Aurora's live private signup endpoint once authenticated/created.
-    const SIGNUP_ENDPOINT = "";
-
     const form = document.getElementById("signupForm");
     const submitBtn = document.getElementById("submitBtn");
     const statusBox = document.getElementById("statusBox");
-    const draftNote = document.getElementById("draftNote");
-
-    if (SIGNUP_ENDPOINT) {
-      draftNote.style.display = "none";
-    }
+    const params = new URLSearchParams(window.location.search);
+    const fromParam = (params.get("from") || "signup").replace(/[^a-z0-9_-]/gi, "").slice(0, 32);
 
     form.addEventListener("submit", async (e) => {
       e.preventDefault();
       statusBox.className = "status";
       statusBox.textContent = "";
 
+      const name = document.getElementById("name").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const wechat = document.getElementById("wechat").value.trim();
+
+      if (!name || (!email && !wechat)) {
+        statusBox.className = "status warn";
+        statusBox.textContent = "Please enter your name and at least an email or WeChat ID. / 请填写姓名，并至少填写邮箱或微信号之一。";
+        return;
+      }
+
       const payload = {
-        name: document.getElementById("name").value.trim(),
-        email: document.getElementById("email").value.trim(),
-        wechat: document.getElementById("wechat").value.trim(),
+        _hp: document.getElementById("hp").value,
+        name,
+        email,
+        wechat,
         book_language: document.getElementById("bookLang").value,
         format: form.querySelector('input[name="format"]:checked').value,
         note: document.getElementById("note").value.trim(),
-        source: "mushenzhen-demo-day",
-        submitted_at: new Date().toISOString()
+        source: "mushenzhen-" + fromParam
       };
-
-      if (!SIGNUP_ENDPOINT) {
-        statusBox.className = "status warn";
-        statusBox.textContent = "Draft preview: signup storage is not connected yet. Ask Aurora at the booth or connect the backend endpoint first. / 草稿预览：后台存储尚未连接。";
-        return;
-      }
 
       submitBtn.disabled = true;
       submitBtn.textContent = "Saving… / 提交中…";
       try {
-        const res = await fetch(SIGNUP_ENDPOINT, {
+        const res = await fetch(window.KNJIGICE_SIGNUP_API, {
           method: "POST",
           headers: { "Content-Type": "application/json", "Accept": "application/json" },
           body: JSON.stringify(payload)
         });
-        if (!res.ok) throw new Error("HTTP " + res.status);
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || !data.ok) {
+          throw new Error(data.error || ("HTTP " + res.status));
+        }
         form.reset();
         statusBox.className = "status ok";
         statusBox.textContent = "Thank you! You’re signed up for Knjigice updates. / 登记成功！感谢关注 Knjigice。";
