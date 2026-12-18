@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sign Up for Knjigice Updates &amp; New Books (muShenzhen Demo Day)</title>
+<meta name="description" content="Sign up for Knjigice build updates and tell us which languages and kids' picture books you want next.">
+<link rel="icon" href="stand/assets/knjigice-mark-sage.svg">
+<style>
+  @font-face {
+    font-family: "Archivo";
+    src: url("stand/assets/fonts/Archivo-SemiBold.ttf") format("truetype");
+    font-weight: 600;
+  }
+  @font-face {
+    font-family: "Fraunces";
+    src: url("stand/assets/fonts/Fraunces-ExtraBold.ttf") format("truetype");
+    font-weight: 800;
+  }
+  @font-face {
+    font-family: "Nunito Sans";
+    src: url("stand/assets/fonts/NunitoSans-Regular.ttf") format("truetype");
+    font-weight: 400;
+  }
+  @font-face {
+    font-family: "Nunito Sans";
+    src: url("stand/assets/fonts/NunitoSans-Bold.ttf") format("truetype");
+    font-weight: 700;
+  }
+
+  :root {
+    --cream: #FBF4E8;
+    --cream-card: #FFFDF8;
+    --sage-mist: #E3EDE6;
+    --sage: #A9BAAC;
+    --sage-mid: #61806D;
+    --sage-forest: #2A4236;
+    --ink: #212A24;
+    --ink-muted: #4C5C52;
+    --line: #DDD2C0;
+    --amber: #F0C474;
+    --amber-soft: #FCECD0;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--cream);
+    color: var(--ink);
+    font-family: "Nunito Sans", -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .wrap {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 20px 18px 56px;
+  }
+
+  .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 18px;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    color: var(--sage-forest);
+  }
+  .brand img { width: 32px; height: 29px; }
+  .brand span {
+    font-family: "Archivo", sans-serif;
+    font-weight: 600;
+    font-size: 24px;
+    letter-spacing: -0.035em;
+  }
+  .pill {
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: var(--amber-soft);
+    color: #6B4506;
+    font-weight: 700;
+    font-size: 12px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .hero {
+    background: linear-gradient(145deg, #253B30 0%, #2F4B3D 100%);
+    color: var(--cream);
+    border-radius: 22px;
+    padding: 26px 24px;
+    display: grid;
+    grid-template-columns: 1.18fr 0.82fr;
+    gap: 18px;
+    align-items: center;
+    box-shadow: 0 16px 36px rgba(33, 42, 36, 0.15);
+  }
+  .hero h1 {
+    font-family: "Fraunces", Georgia, serif;
+    font-weight: 800;
+    font-size: 28px;
+    line-height: 1.12;
+    letter-spacing: -0.02em;
+  }
+  .hero h1 .zh {
+    display: block;
+    font-family: -apple-system, "PingFang SC", "Noto Sans SC", sans-serif;
+    font-weight: 700;
+    font-size: 17px;
+    color: var(--amber);
+    margin-top: 6px;
+    letter-spacing: 0.02em;
+  }
+  .hero p {
+    font-size: 14.5px;
+    color: #DDE8E1;
+    margin-top: 10px;
+  }
+  .hero-img {
+    background: radial-gradient(circle at 50% 50%, #FFFDF8 0%, #F1E5D0 100%);
+    border: 3px solid var(--sage);
+    border-radius: 18px;
+    padding: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .hero-img img {
+    width: 100%;
+    max-height: 220px;
+    object-fit: contain;
+    display: block;
+  }
+
+  .card {
+    background: var(--cream-card);
+    border: 1.5px solid var(--line);
+    border-radius: 20px;
+    padding: 22px 22px 24px;
+    margin-top: 18px;
+    box-shadow: 0 8px 24px rgba(33, 42, 36, 0.05);
+  }
+  .card h2 {
+    font-family: "Fraunces", Georgia, serif;
+    font-weight: 800;
+    font-size: 21px;
+    color: var(--sage-forest);
+  }
+  .card .sub {
+    font-size: 14px;
+    color: var(--ink-muted);
+    margin-top: 4px;
+    margin-bottom: 16px;
+  }
+
+  .field {
+    margin-bottom: 14px;
+  }
+  .field label {
+    display: block;
+    font-weight: 700;
+    font-size: 13.5px;
+    color: var(--sage-forest);
+    margin-bottom: 5px;
+  }
+  .field input, .field select, .field textarea {
+    width: 100%;
+    padding: 11px 13px;
+    border-radius: 12px;
+    border: 1.5px solid #D3C8B6;
+    background: #FFFFFF;
+    color: var(--ink);
+    font: 400 15px/1.4 inherit;
+  }
+  .field input:focus, .field select:focus, .field textarea:focus {
+    outline: none;
+    border-color: var(--sage-mid);
+    box-shadow: 0 0 0 3px rgba(97, 128, 109, 0.16);
+  }
+
+  .row-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  .format-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .format-opt {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 10px 12px;
+    border-radius: 12px;
+    border: 1.5px solid #C6D5CA;
+    background: #FFFFFF;
+    cursor: pointer;
+    font-size: 13.5px;
+    color: var(--ink);
+  }
+  .format-opt input {
+    margin-top: 3px;
+    accent-color: var(--sage-forest);
+    flex-shrink: 0;
+  }
+  .format-opt b {
+    display: block;
+    color: var(--sage-forest);
+    font-size: 13.5px;
+  }
+  .format-opt span {
+    display: block;
+    font-size: 12px;
+    color: var(--ink-muted);
+  }
+
+  .actions {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 16px;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    padding: 14px 18px;
+    border-radius: 14px;
+    border: 0;
+    font: 700 15.5px/1.2 inherit;
+    cursor: pointer;
+    text-decoration: none;
+    text-align: center;
+  }
+  .btn-primary {
+    background: var(--sage-forest);
+    color: var(--cream);
+  }
+  .btn-primary:hover { background: #1F342A; }
+  .btn-primary:disabled { opacity: 0.65; cursor: wait; }
+
+  .status {
+    display: none;
+    margin-top: 12px;
+    padding: 12px 14px;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.45;
+  }
+  .status.ok {
+    display: block;
+    background: var(--sage-mist);
+    color: var(--sage-forest);
+    border: 1.5px solid var(--sage);
+  }
+  .status.warn {
+    display: block;
+    background: var(--amber-soft);
+    color: #6B4506;
+    border: 1.5px solid var(--amber);
+  }
+
+  .honesty {
+    margin-top: 16px;
+    padding: 14px 16px;
+    border-radius: 14px;
+    background: #F4ECDD;
+    border: 1px solid var(--line);
+    font-size: 13px;
+    color: var(--ink-muted);
+    line-height: 1.5;
+  }
+  .honesty strong { color: var(--sage-forest); }
+
+  .secondary-links {
+    margin-top: 18px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .slink {
+    display: block;
+    padding: 13px 14px;
+    border-radius: 14px;
+    background: var(--cream-card);
+    border: 1.5px solid var(--line);
+    text-decoration: none;
+    color: var(--sage-forest);
+  }
+  .slink b { display: block; font-size: 14.5px; }
+  .slink span { display: block; font-size: 12.5px; color: var(--ink-muted); margin-top: 2px; }
+
+  @media (max-width: 560px) {
+    .hero, .row-2, .format-row, .secondary-links { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <a class="brand" href="index.html">
+        <img src="stand/assets/knjigice-mark-sage.svg" alt="Knjigice mark">
+        <span>Knjigice</span>
+      </a>
+      <span class="pill">Sign Up · 扫码登记</span>
+    </div>
+
+    <section class="hero">
+      <div>
+        <h1>
+          Follow Knjigice &amp; new books
+          <span class="zh">关注 Knjigice 研发进展与新绘本</span>
+        </h1>
+        <p>
+          Calm 5.2″ paper-like e-ink, 3 tactile buttons, and physical NFC story cards. Leave your contact to get build updates and tell us which books you’d love next.
+        </p>
+      </div>
+      <div class="hero-img">
+        <img src="stand/assets/renders/revc_front_alpha.png" alt="Knjigice e-ink story reader with Anka Bananka card">
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Sign up for updates / 登记关注与绘本偏好</h2>
+      <p class="sub">Get progress emails as we build Knjigice and tell us what languages and stories you want.</p>
+
+      <form id="signupForm">
+        <div class="row-2">
+          <div class="field">
+            <label for="name">Your Name / 姓名</label>
+            <input id="name" name="name" type="text" placeholder="e.g. Alex Chen" required>
+          </div>
+          <div class="field">
+            <label for="email">Email / 邮箱</label>
+            <input id="email" name="email" type="email" placeholder="you@example.com" required>
+          </div>
+        </div>
+
+        <div class="row-2">
+          <div class="field">
+            <label for="wechat">WeChat ID (optional) / 微信号（选填）</label>
+            <input id="wechat" name="wechat" type="text" placeholder="Optional WeChat ID">
+          </div>
+          <div class="field">
+            <label for="bookLang">Preferred Book Language / 绘本语言</label>
+            <select id="bookLang" name="bookLang">
+              <option value="English">English / 英文</option>
+              <option value="Simplified Chinese (中文)">Simplified Chinese / 简体中文</option>
+              <option value="Slovenian (Slovenščina)">Slovenian / 斯洛文尼亚语</option>
+              <option value="German (Deutsch)">German / 德语</option>
+              <option value="Bilingual / Other">Bilingual or other / 双语或其他</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>Story Format / 绘本形式</label>
+          <div class="format-row">
+            <label class="format-opt">
+              <input type="radio" name="format" value="Books only (illustrated text)">
+              <div>
+                <b>Books only · 仅绘本</b>
+                <span>Illustrated story pages</span>
+              </div>
+            </label>
+            <label class="format-opt">
+              <input type="radio" name="format" value="Books + Audio narration" checked>
+              <div>
+                <b>Books + Audio · 含语音朗读</b>
+                <span>Illustrated stories + voice audio</span>
+              </div>
+            </label>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="note">Story Ideas or Note (optional) / 想看的故事或备注（选填）</label>
+          <textarea id="note" name="note" rows="2" placeholder="e.g. bedtime stories, Shenzhen folk tales, child's age, or other languages"></textarea>
+        </div>
+
+        <div class="actions">
+          <button type="submit" id="submitBtn" class="btn btn-primary">Sign Up for Updates · 提交登记</button>
+        </div>
+        <div class="status" id="statusBox" role="status" aria-live="polite"></div>
+      </form>
+
+      <div class="honesty" id="draftNote">
+        <strong>Setup status:</strong> Waiting for Aurora’s private signup endpoint (Cloudflare Worker / Formspree / Tencent Docs) to be connected so submissions save directly to her private list.
+      </div>
+    </section>
+
+    <div class="secondary-links">
+      <a class="slink" href="simulator.html">
+        <b>Try Live E-Ink Simulator ↗</b>
+        <span>Flip pages &amp; test NFC story cards right in your browser</span>
+      </a>
+      <a class="slink" href="https://www.knjigice.si/knjige" target="_blank" rel="noopener">
+        <b>Browse 251 Free Books ↗</b>
+        <span>Explore the multilingual Knjigice picture-book library</span>
+      </a>
+    </div>
+  </div>
+
+  <script>
+    // Set to Aurora's live private signup endpoint once authenticated/created.
+    const SIGNUP_ENDPOINT = "";
+
+    const form = document.getElementById("signupForm");
+    const submitBtn = document.getElementById("submitBtn");
+    const statusBox = document.getElementById("statusBox");
+    const draftNote = document.getElementById("draftNote");
+
+    if (SIGNUP_ENDPOINT) {
+      draftNote.style.display = "none";
+    }
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      statusBox.className = "status";
+      statusBox.textContent = "";
+
+      const payload = {
+        name: document.getElementById("name").value.trim(),
+        email: document.getElementById("email").value.trim(),
+        wechat: document.getElementById("wechat").value.trim(),
+        book_language: document.getElementById("bookLang").value,
+        format: form.querySelector('input[name="format"]:checked').value,
+        note: document.getElementById("note").value.trim(),
+        source: "mushenzhen-demo-day",
+        submitted_at: new Date().toISOString()
+      };
+
+      if (!SIGNUP_ENDPOINT) {
+        statusBox.className = "status warn";
+        statusBox.textContent = "Draft preview: signup storage is not connected yet. Ask Aurora at the booth or connect the backend endpoint first. / 草稿预览：后台存储尚未连接。";
+        return;
+      }
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Saving… / 提交中…";
+      try {
+        const res = await fetch(SIGNUP_ENDPOINT, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "Accept": "application/json" },
+          body: JSON.stringify(payload)
+        });
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        form.reset();
+        statusBox.className = "status ok";
+        statusBox.textContent = "Thank you! You’re signed up for Knjigice updates. / 登记成功！感谢关注 Knjigice。";
+      } catch (err) {
+        statusBox.className = "status warn";
+        statusBox.textContent = "Could not save right now (" + err.message + "). Please try again or share your contact with Aurora at the booth. / 暂时提交失败，请重试或现场联系 Aurora。";
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Sign Up for Updates · 提交登记";
+      }
+    });
+  </script>
+</body>
+</html>
