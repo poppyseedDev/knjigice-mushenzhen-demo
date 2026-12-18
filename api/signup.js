@@ -1,19 +1,15 @@
 /**
- * Write-only Vercel Serverless Function for Knjigice Demo Day signups.
+ * Write-only Vercel Serverless Function for Knjigice muShenzhen Demo Day signups.
  *
- * Stores each visitor signup as a private GitHub Issue in:
- *   poppyseedDev/knjigice-demo-signups (private repo)
+ * Stores each visitor signup as a private JSON file in a dedicated Private Vercel Blob store
+ * (access: "private" — never publicly readable via URL).
  *
- * Required Vercel Environment Variable:
- *   SIGNUPS_GITHUB_TOKEN — Fine-grained PAT scoped ONLY to:
- *     Repository: poppyseedDev/knjigice-demo-signups
- *     Permissions: Issues (Read and write)
- *
- * Optional Environment Variable:
- *   SIGNUPS_REPO — defaults to "poppyseedDev/knjigice-demo-signups"
+ * Required Vercel Environment Variable (auto-injected when a new Private Blob store is attached):
+ *   BLOB_READ_WRITE_TOKEN
  */
 
-const DEFAULT_REPO = "poppyseedDev/knjigice-demo-signups";
+const { put } = require("@vercel/blob");
+const crypto = require("crypto");
 
 function isAllowedOrigin(origin) {
   if (!origin) return false;
@@ -40,8 +36,13 @@ function clean(val, maxLen) {
   return val.replace(/\r\n/g, "\n").trim().slice(0, maxLen);
 }
 
-function mdCell(val) {
-  return (val || "—").replace(/\|/g, "\\|").replace(/\n/g, " ");
+function slugify(val) {
+  const s = (val || "")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "")
+    .slice(0, 32);
+  return s || "visitor";
 }
 
 async function parseBody(req) {
@@ -50,8 +51,7 @@ async function parseBody(req) {
     try {
       return JSON.parse(req.body);
     } catch {
-      const params = new URLSearchParams(req.body);
-      return Object.fromEntries(params.entries());
+      return Object.fromEntries(new URLSearchParams(req.body).entries());
     }
   }
   const chunks = [];
@@ -107,8 +107,7 @@ module.exports = async function handler(req, res) {
     });
   }
 
-  const token = process.env.SIGNUPS_GITHUB_TOKEN;
-  const repo = process.env.SIGNUPS_REPO || DEFAULT_REPO;
+  const token = process.env.BLOB_READ_WRITE_TOKEN;
   if (!token) {
     return res.status(503).json({
       ok: false,
@@ -117,56 +116,39 @@ module.exports = async function handler(req, res) {
   }
 
   const now = new Date().toISOString();
-  const titlePrefix = isTest ? "[TEST] Signup" : "Signup";
-  const title = `${titlePrefix}: ${name} (${primaryContact})`.slice(0, 200);
-  const bodyLines = [
-    "| Field | Value |",
-    "| --- | --- |",
-    `| Name | ${mdCell(name)} |`,
-    `| Email | ${mdCell(email || (contactFallback.includes("@") ? contactFallback : ""))} |`,
-    `| WeChat | ${mdCell(wechat || (!contactFallback.includes("@") ? contactFallback : ""))} |`,
-    `| Preferred Book Language | ${mdCell(bookLanguage)} |`,
-    `| Story Format | ${mdCell(format)} |`,
-    `| Source | ${mdCell(source)} |`,
-    `| Submitted (UTC) | ${now} |`,
-    "",
-    "**Story Ideas / Note:**",
-    note ? note : "_(none)_"
-  ];
+  const signupId = crypto.randomBytes(6).toString("hex");
+  const tsSlug = now.replace(/[:.]/g, "-");
+  const prefix = isTest ? "signups/TEST-" : "signups/";
+  const pathname = `${prefix}${tsSlug}-${slugify(name)}-${signupId}.json`;
+
+  const record = {
+    id: signupId,
+    is_test: isTest,
+    submitted_at: now,
+    name,
+    email: email || (contactFallback.includes("@") ? contactFallback : ""),
+    wechat: wechat || (!contactFallback.includes("@") ? contactFallback : ""),
+    book_language: bookLanguage,
+    format,
+    note,
+    source
+  };
 
   try {
-    const ghRes = await fetch(`https://api.github.com/repos/${repo}/issues`, {
-      method: "POST",
-      headers: {
-        Authorization: `Bearer ${token}`,
-        Accept: "application/vnd.github+json",
-        "Content-Type": "application/json",
-        "User-Agent": "knjigice-demo-signup-api",
-        "X-GitHub-Api-Version": "2022-11-28"
-      },
-      body: JSON.stringify({
-        title,
-        body: bodyLines.join("\n"),
-        labels: ["demo-day-signup"]
-      })
+    await put(pathname, JSON.stringify(record, null, 2) + "\n", {
+      access: "private",
+      addRandomSuffix: true,
+      contentType: "application/json; charset=utf-8",
+      token
     });
 
-    if (!ghRes.ok) {
-      const errText = await ghRes.text();
-      console.error("GitHub issue create failed:", ghRes.status, errText.slice(0, 300));
-      return res.status(502).json({
-        ok: false,
-        error: "Could not store signup right now. Please try again."
-      });
-    }
-
-    const issue = await ghRes.json();
-    return res.status(201).json({ ok: true, id: issue.number });
+    // Return only an opaque confirmation ID — never echo personal data or blob URLs.
+    return res.status(201).json({ ok: true, id: signupId });
   } catch (err) {
-    console.error("Signup storage error:", err);
+    console.error("Private Blob signup write failed:", err && err.message ? err.message : err);
     return res.status(502).json({
       ok: false,
-      error: "Could not reach signup storage right now."
+      error: "Could not store signup right now. Please try again."
     });
   }
 };

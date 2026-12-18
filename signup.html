@@ -453,11 +453,14 @@
 
       submitBtn.disabled = true;
       submitBtn.textContent = "Saving… / 提交中…";
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), 12000);
       try {
         const res = await fetch(window.KNJIGICE_SIGNUP_API, {
           method: "POST",
           headers: { "Content-Type": "application/json", "Accept": "application/json" },
-          body: JSON.stringify(payload)
+          body: JSON.stringify(payload),
+          signal: controller.signal
         });
         const data = await res.json().catch(() => ({}));
         if (!res.ok || !data.ok) {
@@ -468,8 +471,10 @@
         statusBox.textContent = "Thank you! You’re signed up for Knjigice updates. / 登记成功！感谢关注 Knjigice。";
       } catch (err) {
         statusBox.className = "status warn";
-        statusBox.textContent = "Could not save right now (" + err.message + "). Please try again or share your contact with Aurora at the booth. / 暂时提交失败，请重试或现场联系 Aurora。";
+        const msg = err && err.name === "AbortError" ? "Request timed out" : (err && err.message ? err.message : "Network error");
+        statusBox.textContent = "Could not save right now (" + msg + "). Please try again or share your contact with Aurora at the booth. / 暂时提交失败，请重试或现场联系 Aurora。";
       } finally {
+        clearTimeout(timeoutId);
         submitBtn.disabled = false;
         submitBtn.textContent = "Sign Up for Updates · 提交登记";
       }
