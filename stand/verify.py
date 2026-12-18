@@ -22,12 +22,12 @@ EXPECTED_PDFS = {
     "05-story-bookmarks-A4-duplex.pdf": (297.0, 210.0, 2),
 }
 
-PREORDER_URL = "https://poppyseeddev.github.io/knjigice-mushenzhen-demo/preorder.html"
+SUPPORT_URL = "https://poppyseeddev.github.io/knjigice-mushenzhen-demo/support.html"
 QR_PREVIEWS = [
-    ("02-front-panel-155x70cm.png", PREORDER_URL),
-    ("03-tabletop-sign-A4.png", PREORDER_URL),
-    ("04-counter-demo-mat-A3.png", PREORDER_URL),
-    ("05a-story-bookmarks-front-A4.png", PREORDER_URL),
+    ("02-front-panel-155x70cm.png", SUPPORT_URL),
+    ("03-tabletop-sign-A4.png", SUPPORT_URL),
+    ("04-counter-demo-mat-A3.png", SUPPORT_URL),
+    ("05a-story-bookmarks-front-A4.png", SUPPORT_URL),
 ]
 
 ok = True
@@ -90,7 +90,7 @@ stale_re = re.compile(r"4\.7[\"″'’]|6[\"″'’]\s*e-?ink|kaleido\s*3", re.I
 nopay_re = re.compile(r"no\s+payment|zero\s+payment|payment\s+today|无需今日付款", re.I)
 rev_re = re.compile(r"\b(v3|rev\s*[a-z0-9]|rev3)\b", re.I)
 printed_srcs = [SRC / n for n in ("top-sign.html", "front-panel.html", "tabletop-sign.html", "counter-mat.html", "bookmarks-a4.html")]
-check_files = sorted(SRC.glob("*.html")) + [STAND / "index.html", STAND / "README.md", STAND.parent / "preorder.html"]
+check_files = sorted(SRC.glob("*.html")) + [STAND / "index.html", STAND / "README.md", STAND.parent / "preorder.html", STAND.parent / "support.html"]
 for f in check_files:
     txt = f.read_text()
     # Strip HTML comments & alt/title attributes when checking visible printed text for revision labels
